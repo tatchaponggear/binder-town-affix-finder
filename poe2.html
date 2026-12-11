@@ -1,5 +1,5 @@
 <!doctype html><html lang="th" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Path of Exile 2 · 3 บิลด์เล่นง่ายสายพิษและเลือดออก AOE กว้าง ตัวทน เก่งตั้งแต่ต้นเกมและต่อยอดถึง Endgame พร้อมสกิล สกิลทรี และของสวมใส่">
+<meta name="description" content="Path of Exile 2 · 14 บิลด์สายพิษและเลือดออก AOE กว้าง ตัวทน เก่งตั้งแต่ต้นเกมและต่อยอดถึง Endgame พร้อมสกิล สกิลทรี และของสวมใส่">
 <title>POE2 บิลด์ · PenguinzGear</title>
 <link rel="icon" href="img/penguin-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,10 +69,13 @@ a{color:var(--acc)}
 .dt th{font:500 13px var(--display);color:var(--mut)}
 .dt td:first-child{font-family:var(--display);font-weight:500;white-space:nowrap}
 .dt .st{color:var(--gold);white-space:nowrap}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.flt button{font:500 14px var(--display);padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.flt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}:root[data-theme="dark"] .flt button[aria-pressed=true]{color:#06111b}
+.dif{font:500 12.5px var(--display);padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid}.d1,.d2{color:var(--poison)}.d3{color:var(--gold)}.d4,.d5{color:var(--bleed)}
+.dt td a{text-decoration:none;font-weight:600}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .foot{font-size:13px;color:var(--mut);margin-top:18px}
 @media(max-width:560px){.dt{font-size:12.5px}.dt th,.dt td{padding:5px 4px}.pbar select{font-size:18px}.ab{grid-template-columns:36px 1fr}.ab .noic{width:36px;height:36px}
- .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0 2px 6.5em;white-space:normal!important}.stack td:empty{display:none}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mut);font:500 12.5px var(--display)}}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0 2px 6.5em;white-space:normal!important}.stack td:empty{display:none}.stack td:first-child:not([data-l]){padding-left:0}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mut);font:500 12.5px var(--display)}}
 </style>
 </head><body>
 <nav class="sitenav" aria-label="เมนู"><a class="brand" href="./" style="padding:0 10px 0 8px">PenguinzGear</a><a href="builds">บิลด์</a><a href="affix">ออฟชั่นอุปกรณ์</a><a href="skill-tree">Skill Tree</a><a href="class2">คลาส 2</a><a href="cards">การ์ด</a><a href="spirit">ระบบวิญญาณ</a><a href="farm">ฟาร์ม Nacreon</a><a href="westmobs">มอนตะวันตก</a><a href="tower">หอคอย</a><a href="gear">ข้อมูลอุปกรณ์</a><a href="guide">ไกด์</a><a href="patch">แพทช์</a><a href="boss">เวลาบอส</a><a href="miniboss">มินิบอส</a><a href="autoboss">ออโต้บอส</a><a href="poe2" aria-current="page">POE2</a></nav>
@@ -84,14 +87,14 @@ a{color:var(--acc)}
 </div>
 
 <article class="view" id="v-home">
-  <header><h1>POE2 · 3 บิลด์ <small>พิษ ☠ &amp; เลือดออก 🩸</small></h1>
+  <header><h1>POE2 · 14 บิลด์ <small>พิษ ☠ &amp; เลือดออก 🩸</small></h1>
   <p class="lead">บิลด์เล่นง่าย เคลียร์มอนเป็นวง ตัวทน เก่งตั้งแต่ Act 1 และมีเส้นทางเปลี่ยนสกิลหลักให้ไปต่อถึงแมพ Endgame ได้</p></header>
   <section class="sec"><h2>เกณฑ์ที่ใช้เลือกบิลด์</h2><ul class="gl">
     <li><b style="color:var(--poison)">สายพิษ</b> และ <b style="color:var(--bleed)">ลดเลือด</b> เป็นดาเมจหลัก ซ้อนสแตกได้ ไม่ต้องเล็งแม่น ตีโดนแล้วถอยได้เลย</li>
     <li><b>สกิล AOE + ตัวรอด</b> ทุกบิลด์มีสกิลระเบิดเป็นวง และมีชั้นป้องกันอย่างน้อย 2 ชั้น</li>
     <li><b>เก่งช่วงต้น → ต่อยอด Endgame</b> มีชุดสกิลช่วงเลเวลอัป และชุดที่เปลี่ยนไปเมื่อเข้าแมพ</li></ul></section>
-  <section class="sec"><h2>เลือกบิลด์</h2><div class="grid" id="cards"></div></section>
-  <section class="sec"><h2>เทียบ 3 บิลด์</h2><table class="dt stack" id="cmp"></table></section>
+  <section class="sec"><h2>เลือกบิลด์</h2><div class="flt" id="flt" role="group" aria-label="กรองบิลด์"><button type="button" data-f="all">ทั้งหมด</button><button type="button" data-f="p">☠ พิษ</button><button type="button" data-f="x">🩸 เลือดออก</button><button type="button" data-f="easy">ง่าย (ความยาก 1–2)</button></div><p class="mut" style="margin:0 0 8px">เรียงจากง่ายไปยาก · ความยาก 1 = ง่ายมาก, 5 = ยากมาก</p><div class="grid" id="cards"></div></section>
+  <section class="sec"><h2>เทียบทุกบิลด์</h2><p class="mut" style="margin:0 0 6px">ความยาก: ยิ่งน้อยยิ่งง่าย · ช่องอื่น: ยิ่งมากดาวยิ่งดี</p><table class="dt stack" id="cmp"></table></section>
   <section class="sec"><h2>หลักคิดของบิลด์ DoT</h2><div class="two">
     <div><h3 style="color:var(--poison)">☠ พิษ (Poison)</h3><ul class="gl">
       <li>ดาเมจ Chaos ต่อเนื่อง ซ้อนได้หลายสแตก ยิ่งตีเร็ว/ยิงหลายนัด ยิ่งแรง</li>
@@ -113,7 +116,8 @@ const B=[
 {id:"pathfinder",name:"Plague Archer",cls:"Ranger → Pathfinder",type:"p",icon:"🏹",
  short:"ยิงธนูพิษระเบิดเป็นวง ทิ้งตุ่มพิษไว้ให้ระเบิดต่อ ตัวเบา หลบไว เล่นแบบวิ่งยิงไม่ต้องหยุด",
  tags:["พิษ","ธนู","Evasion / ES","วิ่งยิง"],
- r:{ease:5,aoe:5,tank:3,early:5,late:4,boss:4},
+ fit:"ชอบวิ่งเร็ว เคลียร์ไว",
+ r:{diff:1,aoe:5,tank:3,early:5,late:4,boss:4},
  early:{title:"Act 1 – Interlude",gems:[
   ["Poisonburst Arrow","ยิงแล้วระเบิดพิษเป็นวง ตัวเคลียร์หลักตั้งแต่เลเวลแรก",["Chance to Poison","Scattershot","Deadly Poison"]],
   ["Toxic Growth","ปลูกตุ่มพิษให้ระเบิดซ้อน ใช้ตอนเจอฝูงหนาแน่น",["Comorbidity","Magnified Area"]],
@@ -144,13 +148,14 @@ const B=[
   ["สร้อย","Amulet","+ระดับสกิล Projectile, Life","สเตตที่แพงที่สุดของบิลด์"],
   ["เข็มขัด","Belt","Life, Resist, ชาร์จขวด","ขวดสำคัญมากเพราะ Brew Concoction ใช้ชาร์จขวด"]],
  shift:"ช่วงเลเวลอัปใช้ Poisonburst Arrow เป็นหลัก พอได้ Ascendancy ครบ 2 ขั้นและเข้าแมพ ให้สลับ Toxic Growth เป็นตัวเคลียร์ และใช้ Plague Bearer + Vine Arrow สำหรับบอส",
- pros:["เคลียร์ไวที่สุดใน 3 บิลด์","วิ่งยิงได้ ไม่ต้องยืนนิ่ง","ใช้ของถูก ไปได้ไกล"],
+ pros:["เคลียร์ไวมาก กวาดทั้งจอ","วิ่งยิงได้ ไม่ต้องยืนนิ่ง","ใช้ของถูก ไปได้ไกล"],
  cons:["HP น้อยกว่าสายประชิด ต้องหลบให้เป็น","ต้องเก็บ Chaos Resist"]},
 
 {id:"ritualist",name:"Blood Hunter",cls:"Huntress → Ritualist",type:"b",icon:"🗡",
  short:"หอกฟาดเป็นวงทำเลือดออกทั้งฝูง แล้วจุดระเบิดเลือดด้วย Blood Hunt ดูดเลือดกลับเยอะ ยืนสู้ได้ทน",
  tags:["เลือดออก","หอก + โล่เล็ก","Armour / Evasion","ดูดเลือด"],
- r:{ease:4,aoe:4,tank:4,early:5,late:5,boss:5},
+ fit:"ชอบบวกประชิด ตีบอส",
+ r:{diff:2,aoe:4,tank:4,early:5,late:5,boss:5},
  early:{title:"Act 1 – Interlude",gems:[
   ["Whirling Slash","หมุนหอกเป็นวงรอบตัว ยิ่งกดซ้ำยิ่งกว้าง ตัวเคลียร์ช่วงต้น",["Chance to Bleed","Brutality"]],
   ["Rake","พุ่งเข้าฝูงพร้อมกรีด ทำเลือดออกและเคลื่อนที่ได้",["Chance to Bleed"]],
@@ -181,13 +186,14 @@ const B=[
   ["สร้อย","Amulet","+ระดับสกิล Melee, Life, Strength",""],
   ["เข็มขัด","Belt","Life, Armour, Resist",""]],
  shift:"เลเวลอัปด้วย Whirling Slash + Rake เป็นหลัก พอเจอบอสแข็งช่วง Act 3 ขึ้นไป ให้เริ่มใช้ Blood Hunt เป็นปุ่มปิดงาน ช่วง Endgame ใส่ Bloodhound's Mark ทำให้เลือดออกกระจายทั้งฝูง",
- pros:["ทนที่สุดใน 3 บิลด์ ดูดเลือดกลับตลอด","ฆ่าบอสดีมาก","ได้แหวนวงที่ 3 จาก Ascendancy"],
+ pros:["ทนมาก ดูดเลือดกลับตลอด","ฆ่าบอสดีมาก","ได้แหวนวงที่ 3 จาก Ascendancy"],
  cons:["ต้องเข้าไประยะประชิด","ต้องหาหอก Phys ดีๆ ถึงจะแรง"]},
 
 {id:"witchhunter",name:"Toxic Grenadier",cls:"Mercenary → Witchhunter",type:"p",icon:"💣",
  short:"ปาระเบิดแก๊สพิษเป็นวงแล้วจุดระเบิดซ้ำ ใส่เกราะหนัก มีโล่กันดาเมจธาตุจาก Ascendancy ตายยากมาก",
  tags:["พิษ","หน้าไม้ / ระเบิด","Armour / Evasion","ยิงจากระยะ"],
- r:{ease:5,aoe:5,tank:5,early:4,late:4,boss:4},
+ fit:"มือใหม่ อยากตายยาก",
+ r:{diff:1,aoe:5,tank:5,early:4,late:4,boss:4},
  early:{title:"Act 1 – Interlude",gems:[
   ["Gas Grenade","ปาระเบิดแก๊ส ทิ้งเมฆพิษเป็นวง ศัตรูในเมฆติดพิษ",["Chance to Poison","Magnified Area"]],
   ["Explosive Grenade","จุดระเบิดเมฆแก๊สให้ระเบิดซ้ำ ดาเมจวงกว้าง",["Comorbidity"]],
@@ -218,19 +224,238 @@ const B=[
   ["เข็มขัด","Belt","Life, Armour, Resist",""]],
  shift:"ช่วงต้นใช้ Gas Grenade + Explosive Grenade เป็นคู่หลัก ยิงกระสุนหน้าไม้ระหว่างรอคูลดาวน์ พอเข้าแมพเพิ่มจำนวน Grenade และลดคูลดาวน์จากสกิลทรี ให้ปาแก๊สได้รัวจนแทบไม่ต้องใช้กระสุน",
  pros:["ตายยากที่สุดสำหรับมือใหม่","ยืนยิงจากระยะ ไม่ต้องเข้าใกล้","Culling ช่วยฆ่าบอสช่วงท้าย"],
- cons:["Grenade มีคูลดาวน์ ต้องจับจังหวะ","เดินช้ากว่าสายธนู"]}
-];
+ cons:["Grenade มีคูลดาวน์ ต้องจับจังหวะ","เดินช้ากว่าสายธนู"]},
+{id:"deadeye",name:"Toxic Rain Sniper",cls:"Ranger → Deadeye",type:"p",icon:"🎯",
+ short:"ยิงลูกธนูพิษหลายลูกพร้อมกันจากระยะไกล ทิ้งตุ่มพิษเต็มจอ วิ่งไวที่สุดในเกม ไม่ต้องเข้าใกล้มอนเลย",
+ tags:["พิษ","ธนู","Evasion","ระยะไกล"],fit:"ชอบยิงไกล วิ่งไว",
+ r:{diff:2,aoe:5,tank:3,early:4,late:5,boss:3},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Poisonburst Arrow","ระเบิดพิษเป็นวง ตัวเคลียร์ช่วงต้น",["Chance to Poison","Scattershot"]],
+  ["Toxic Growth","ตุ่มพิษระเบิดซ้อนใส่ฝูง",["Comorbidity"]],
+  ["Escape Shot","ยิงพร้อมกระโดดถอย",[]],
+  ["Wind Dancer","เพิ่ม Evasion เมื่อยังไม่โดนตี",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Toxic Growth","ได้ Projectile เพิ่มจาก Deadeye ยิงทีเดียวกวาดทั้งจอ",["Chance to Poison","Deadly Poison","Comorbidity","Magnified Area"]],
+  ["Vine Arrow","ตรึงบอสแล้วซ้อนพิษ",["Deadly Poison"]],
+  ["Herald of Plague","มอนตายด้วยพิษแล้วระเบิดต่อ",[]],
+  ["Sniper's Mark","มาร์คบอสให้รับดาเมจแรงขึ้น",[]]]},
+ tree:[["1–20","Projectile","ดาเมจ Projectile และธนู","b"],["20–40","Poison Chance","โอกาสติดพิษถึง 100%","p"],["40–60","Evasion + Life","Evasion และ Life ฝั่ง Ranger","d"],["60–80","Poison Damage","ดาเมจพิษและจำนวนสแตก","p"],["80–100","Movement","ความเร็ววิ่งและ Evasion เพิ่ม","d"],["100+","Projectile Speed","ยิงเร็วขึ้นและ Area","b"]],
+ asc:[["Lab 1","Endless Munitions","ยิง Projectile เพิ่ม 1 ลูก"],["Lab 2","Tailwind","สะสมบัฟความเร็วและ Evasion"],["Lab 3","Far Shot","ดาเมจแรงขึ้นตามระยะห่าง"],["Lab 4","Gathering Winds","บัฟ Tailwind อยู่นานขึ้น"]],
+ gear:[["อาวุธ","ธนู Physical ฐานสูง","+Phys %, +ระดับสกิล Projectile, Attack Speed",""],["Quiver","Quiver","Poison Chance, Phys ต่อการโจมตี",""],["หมวก/เกราะ","Evasion","Life, Evasion %, Resist","Goldrim / Tabula Rasa ช่วงต้น"],["ถุงมือ","Evasion","Attack Speed, Life",""],["รองเท้า","Evasion","Movement Speed 30%+, Life","Wanderlust ช่วงต้น"],["แหวน ×2","Ring","Chaos Resist, Life",""],["สร้อย","Amulet","+ระดับสกิล Projectile",""],["เข็มขัด","Belt","Life, Resist",""]],
+ shift:"เลเวลอัปด้วย Poisonburst Arrow เหมือนสาย Pathfinder พอได้ Endless Munitions ให้สลับ Toxic Growth เป็นหลัก แล้วเพิ่ม Sniper's Mark ไว้ตีบอส",
+ pros:["เคลียร์จอเร็วมาก","ยิงจากระยะไกล ปลอดภัย"],cons:["ทนน้อย โดนบอสคอมโบแล้วเจ็บ","ตีบอสช้ากว่าสายอื่น"]},
 
-const L={ease:"ความง่าย",aoe:"AOE",tank:"ตัวรอด",early:"ต้นเกม",late:"Endgame",boss:"ตีบอส"};
+{id:"concoction",name:"Toxic Alchemist",cls:"Ranger → Pathfinder",type:"p",icon:"🧪",
+ short:"ปาขวดยาพิษระเบิดเป็นวงแทนการยิงธนู ใช้ชาร์จขวดแทนมานา ขวดฟื้นเลือดตลอด ไม่ต้องพึ่งอาวุธดี",
+ tags:["พิษ","ขวดยา","Evasion / ES","ไม่ง้ออาวุธ"],fit:"มือใหม่ งบน้อย",
+ r:{diff:2,aoe:4,tank:4,early:3,late:5,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Poisonburst Arrow","ใช้เลเวลไปก่อนจนได้ Ascendancy",["Chance to Poison","Scattershot"]],
+  ["Toxic Growth","เคลียร์ฝูง",["Comorbidity"]],
+  ["Wind Dancer","ป้องกันชั้นแรก",[]]]},
+ late:{title:"Endgame / แมพ (หลัง Lab 1)",gems:[
+  ["Poisonous Concoction","ปาขวดพิษระเบิดเป็นวง ใช้ชาร์จขวด ดาเมจไม่ขึ้นกับอาวุธ",["Chance to Poison","Deadly Poison","Magnified Area","Comorbidity"]],
+  ["Herald of Plague","ระเบิดพิษลูกโซ่",[]],
+  ["Plague Bearer","ออร่าพิษรอบตัวตอนตีบอส",[]],
+  ["Ghost Dance","เกราะ ES ฟื้นเองจาก Evasion",[]]]},
+ tree:[["1–20","Flask Charges","ชาร์จขวดเพิ่มและฟื้นชาร์จเร็ว","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Evasion / ES","ป้องกันผสม","d"],["60–80","Poison Damage","ดาเมจพิษและสแตก","p"],["80–100","Flask Effect","ขวดแรงขึ้นและอยู่นาน","d"],["100+","Area","ขยายวงระเบิด","b"]],
+ asc:[["Lab 1","Brew Concoction","ปลดล็อกการปาขวดเป็นสกิลหลัก"],["Lab 2","Overwhelming Toxicity","พิษแรงขึ้น"],["Lab 3","Enduring Elixirs","บัฟขวดอยู่นานขึ้น"],["Lab 4","Running Assault","วิ่งยิงไม่ช้าลง"]],
+ gear:[["อาวุธ","ธนูอะไรก็ได้","+ระดับสกิล, ชาร์จขวด","ดาเมจไม่ขึ้นกับอาวุธ"],["หมวก/เกราะ","Evasion / ES","Life, ES, Resist",""],["ถุงมือ","Evasion / ES","Life, Resist",""],["รองเท้า","Evasion","Movement Speed, Life",""],["เข็มขัด","Belt","ชาร์จขวด, Flask Effect, Life","ชิ้นสำคัญที่สุด"],["ขวด Life/Mana","Flask","ชาร์จเพิ่ม, ฟื้นเร็ว","ขวดคือกระสุน"],["แหวน/สร้อย","Jewellery","Chaos Resist, Life, ดาเมจ Chaos",""]],
+ shift:"เลเวลแบบธนูพิษปกติจนได้ Brew Concoction จาก Lab แรก แล้วเปลี่ยนเป็น Poisonous Concoction ทันที ไม่ต้องหาธนูดีอีกเลย",
+ pros:["ไม่ต้องลงทุนอาวุธ","ขวดฟื้นเลือดตลอด"],cons:["ต้นเกมก่อนได้ Lab ยังธรรมดา","ต้องดูแลชาร์จขวด"]},
+
+{id:"amazon",name:"Crimson Lancer",cls:"Huntress → Amazon",type:"x",icon:"🔱",
+ short:"หอกเร็ว คริติคอลสูง ทำเลือดออกทั้งฝูง ดูดเลือดจากทุกการโจมตี วิ่งเข้าออกระหว่างฝูงได้สบาย",
+ tags:["เลือดออก","หอก","Evasion","คริติคอล"],fit:"ชอบสายเร็ว ตีรัว",
+ r:{diff:3,aoe:4,tank:4,early:4,late:5,boss:5},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Whirling Slash","หมุนหอกเป็นวง",["Chance to Bleed"]],
+  ["Rake","พุ่งกรีด ทำเลือดออก",["Chance to Bleed"]],
+  ["Herald of Blood","มอนเลือดออกตายแล้วระเบิด",[]],
+  ["Parry","ป้องกันและตอบโต้",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Whirling Slash","เคลียร์ฝูง วางเลือดออก",["Chance to Bleed","Bloodlust","Magnified Area"]],
+  ["Blood Hunt","ระเบิดเลือดที่ค้างบนบอส",["Brutality","Heft"]],
+  ["Bloodhound's Mark","เลือดออกกระจายไปตัวรอบๆ",[]],
+  ["Herald of Blood","ระเบิดลูกโซ่",[]]]},
+ tree:[["1–20","Spear","ดาเมจหอก","b"],["20–40","Bleed Chance","โอกาสเลือดออก","x"],["40–60","Evasion + Leech","Evasion และดูดเลือด","d"],["60–80","Critical","คริติคอล + Accuracy","b"],["80–100","Bleed Damage","ดาเมจเลือดออก","x"],["100+","Life","Life และ Resist","d"]],
+ asc:[["Lab 1","Critical Strategy","Accuracy ส่วนเกินแปลงเป็นคริ"],["Lab 2","Predatory Instinct","ดาเมจแรงกับศัตรูที่ติดมาร์ค"],["Lab 3","Infused Limits","ฟื้นเลือดและมานาไวขึ้น"],["Lab 4","Azmeri Brew","บัฟจากขวด"]],
+ gear:[["อาวุธ","หอก Physical ฐานสูง","+Phys %, Crit, +ระดับสกิล Melee",""],["มือรอง","Buckler","Block, Life",""],["หมวก/เกราะ","Evasion","Life, Evasion %, Resist",""],["ถุงมือ","Evasion","Accuracy, Attack Speed, Life Leech",""],["รองเท้า","Evasion","Movement Speed, Life",""],["แหวน ×2","Ring","Accuracy, Life, Resist",""],["สร้อย","Amulet","Crit Multiplier, +ระดับสกิล",""]],
+ shift:"เลเวลแบบเดียวกับ Blood Hunter ช่วงต้น พอเข้าแมพเน้น Accuracy ให้คริติคอลจาก Ascendancy ทำงาน แล้วใช้ Blood Hunt ฆ่าบอส",
+ pros:["ตีบอสแรงมาก","เร็วกว่าสาย Ritualist"],cons:["ต้องหา Accuracy","ประชิดบอสตลอด"]},
+
+{id:"titan",name:"Bleeding Quake",cls:"Warrior → Titan",type:"x",icon:"🔨",
+ short:"ทุบพื้นด้วยค้อนใหญ่ให้เกิดแผ่นดินไหวเป็นวง ทำเลือดออกทั้งฝูง เกราะหนามาก ยืนรับดาเมจได้แทบทุกอย่าง",
+ tags:["เลือดออก","ค้อน 2 มือ","Armour","สแลม"],fit:"ชอบสายถึก ช้าแต่ชัวร์",
+ r:{diff:1,aoe:5,tank:5,early:4,late:4,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Rolling Slam","ทุบกลิ้งไปข้างหน้าสองจังหวะ",["Chance to Bleed"]],
+  ["Earthquake","ทุบพื้นแล้วมีระเบิดตามมา",["Chance to Bleed","Magnified Area"]],
+  ["Leap Slam","กระโดดเข้าฝูง",[]],
+  ["Infernal Cry","ตะโกนให้มอนตายแล้วระเบิด",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Earthquake","สกิลหลัก Aftershock ใหญ่จาก Titan",["Chance to Bleed","Bloodlust","Magnified Area","Heft"]],
+  ["Earthshatter","ปักหนามแล้วทุบระเบิด ตีบอส",["Brutality"]],
+  ["Herald of Blood","ระเบิดลูกโซ่",[]],
+  ["Defiance Banner","เกราะเพิ่ม",[]]]},
+ tree:[["1–20","Mace & Slam","ดาเมจค้อนและสแลม","b"],["20–40","Armour + Life","เกราะหนาก่อน","d"],["40–60","Bleed Chance","โอกาสเลือดออก","x"],["60–80","Bleed Damage","ดาเมจเลือดออก","x"],["80–100","Area","ขยายวงสแลม","b"],["100+","Stun","สตันบอส","b"]],
+ asc:[["Lab 1","Stone Skin","Armour เพิ่มจาก Strength"],["Lab 2","Earthbreaker","สแลมมี Aftershock"],["Lab 3","Colossal Capacity","Life และ Strength เพิ่ม"],["Lab 4","Mysterious Lineage","บัฟจากเกราะตัว"]],
+ gear:[["อาวุธ","ค้อน 2 มือ Physical สูง","+Phys %, +ระดับสกิล Melee",""],["หมวก/เกราะ","Armour","Life สูง, Armour %, Resist",""],["ถุงมือ","Armour","Phys ต่อการโจมตี, Life",""],["รองเท้า","Armour","Movement Speed, Life",""],["แหวน ×2","Ring","Life, Resist, Strength",""],["สร้อย","Amulet","+ระดับสกิล Melee",""],["เข็มขัด","Belt","Life, Armour",""]],
+ shift:"เลเวลด้วย Rolling Slam ช่วงต้น พอได้ Earthquake (ราว Act 2) ให้เปลี่ยนเป็นหลัก แล้วใส่ Earthshatter สำหรับบอส",
+ pros:["ทนที่สุดกลุ่มหนึ่ง","ง่ายที่สุด กดสกิลเดียวจบ"],cons:["ตีช้า เดินช้า","สแลมดีเลย์ต้องกะจังหวะ"]},
+
+{id:"warbringer",name:"Warcry Butcher",cls:"Warrior → Warbringer",type:"x",icon:"📯",
+ short:"ฟันให้เลือดออกแล้วตะโกน Warcry ทำให้ศพระเบิดต่อเป็นลูกโซ่ มีโทเท็มบรรพบุรุษช่วยสู้ ตัวถึก",
+ tags:["เลือดออก","ขวาน/ค้อน","Armour / Block","Warcry"],fit:"ชอบระเบิดลูกโซ่",
+ r:{diff:3,aoe:5,tank:5,early:4,late:4,boss:3},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Boneshatter","ทุบสตันแล้วเกิดคลื่นกระแทก",["Chance to Bleed"]],
+  ["Infernal Cry","มอนตายแล้วระเบิด",[]],
+  ["Leap Slam","กระโดดเข้าฝูง",[]],
+  ["Herald of Blood","ระเบิดลูกโซ่",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Rolling Slam","สกิลเคลียร์ วางเลือดออก",["Chance to Bleed","Bloodlust"]],
+  ["Seismic Cry","Warcry ให้ศพระเบิดด้วย Warbringer",[]],
+  ["Ancestral Warrior Totem","โทเท็มช่วยตี",["Chance to Bleed"]],
+  ["Herald of Blood","ระเบิดต่อ",[]]]},
+ tree:[["1–20","Warcry","Warcry แรงขึ้น คูลดาวน์ลด","b"],["20–40","Armour + Block","ป้องกัน","d"],["40–60","Bleed","โอกาสและดาเมจเลือดออก","x"],["60–80","Totem","โทเท็มทนและแรงขึ้น","b"],["80–100","Life","Life","d"],["100+","Area","วงกว้างขึ้น","b"]],
+ asc:[["Lab 1","Warcaller's Bellow","Warcry ทำให้ศพระเบิด"],["Lab 2","Answered Call","โทเท็มเพิ่ม"],["Lab 3","Renly's Training","Block จากโล่"],["Lab 4","Anvil's Weight","สตันง่ายขึ้น"]],
+ gear:[["อาวุธ","ขวาน/ค้อน Physical","+Phys %, +ระดับสกิล",""],["มือรอง","Shield","Block, Life","ถ้าเล่น 1 มือ"],["หมวก/เกราะ","Armour","Life, Armour %",""],["ถุงมือ/รองเท้า","Armour","Life, Resist, Move Speed",""],["แหวน/สร้อย","Jewellery","Life, Resist, Strength",""]],
+ shift:"ช่วงต้นใช้ Boneshatter + Infernal Cry พอได้ Warcaller's Bellow สลับเป็น Rolling Slam + Seismic Cry ให้ศพระเบิดทั้งจอ",
+ pros:["เคลียร์แมพมันส์มาก","ถึกมาก"],cons:["ปุ่มเยอะ ต้องกดตามจังหวะ","บอสเดี่ยวไม่มีศพให้ระเบิด"]},
+
+{id:"smith",name:"Kitava's Bleeder",cls:"Warrior → Smith of Kitava",type:"x",icon:"⚒",
+ short:"ช่างตีเหล็กที่อัปเกราะตัวเองให้หนากว่าคนอื่น ฟาดเป็นวงทำเลือดออก Resist สูงจาก Ascendancy ไม่กลัวธาตุ",
+ tags:["เลือดออก","ค้อน","Armour","Resist สูง"],fit:"อยากถึกแบบไม่ต้องคิด",
+ r:{diff:1,aoe:4,tank:5,early:4,late:4,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Rolling Slam","ทุบกลิ้ง",["Chance to Bleed"]],
+  ["Boneshatter","ทุบสตัน",["Chance to Bleed"]],
+  ["Herald of Blood","ระเบิดลูกโซ่",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Earthquake","สกิลหลักเคลียร์",["Chance to Bleed","Bloodlust","Magnified Area"]],
+  ["Hammer of the Gods","ค้อนยักษ์ทุบบอส",["Brutality","Heft"]],
+  ["Herald of Blood","ระเบิดต่อ",[]],
+  ["Defiance Banner","เกราะเพิ่ม",[]]]},
+ tree:[["1–20","Mace","ดาเมจค้อน","b"],["20–40","Armour","เกราะ","d"],["40–60","Bleed","โอกาสเลือดออก","x"],["60–80","Bleed Damage","ดาเมจเลือดออก","x"],["80–100","Life","Life","d"],["100+","Area","วงกว้าง","b"]],
+ asc:[["Lab 1","Smith's Masterwork","เกราะตัวได้ค่าพิเศษเพิ่ม"],["Lab 2","Molten Shell","เกราะหนาขึ้นอีก"],["Lab 3","Forged Resistances","Resist สูงสุดเพิ่ม"],["Lab 4","Kitava's Ember","ดาเมจไฟเสริม"]],
+ gear:[["อาวุธ","ค้อน Physical","+Phys %, +ระดับสกิล",""],["เกราะ","Armour ฐานสูงสุด","Life, Armour %","ได้ค่าเพิ่มจาก Ascendancy"],["หมวก/ถุงมือ/รองเท้า","Armour","Life, Resist",""],["แหวน/สร้อย","Jewellery","Life, Phys ต่อการโจมตี",""]],
+ shift:"ใช้ Rolling Slam ทั้งช่วงเลเวลอัป เข้าแมพแล้วสลับ Earthquake และใช้ Hammer of the Gods ตีบอส",
+ pros:["ไม่ต้องเก็บ Resist มาก","ตายยาก"],cons:["ดาเมจกลางๆ","ช้า"]},
+
+{id:"gemling",name:"Shrapnel Venom",cls:"Mercenary → Gemling Legionnaire",type:"p",icon:"🔫",
+ short:"หน้าไม้ยิงกระสุนแตกกระจายแบบลูกซอง ทุกเม็ดติดพิษ ได้ Support Gem เพิ่มจาก Ascendancy ทำให้สกิลแรงกว่าปกติ",
+ tags:["พิษ","หน้าไม้","Armour / Evasion","ลูกซอง"],fit:"ชอบยิงระยะกลาง",
+ r:{diff:2,aoe:4,tank:4,early:4,late:5,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Fragmentation Rounds","กระสุนแตกกระจาย ยิงใกล้แรงมาก",["Chance to Poison"]],
+  ["Gas Grenade","เมฆพิษ",["Magnified Area"]],
+  ["Explosive Grenade","จุดระเบิดแก๊ส",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Fragmentation Rounds","สกิลหลัก ทุกเม็ดซ้อนพิษ",["Chance to Poison","Deadly Poison","Comorbidity","Scattershot"]],
+  ["Gas Grenade","เคลียร์ฝูง",["Magnified Area"]],
+  ["Herald of Plague","ระเบิดลูกโซ่",[]],
+  ["Defiance Banner","เกราะ",[]]]},
+ tree:[["1–20","Crossbow","ดาเมจหน้าไม้","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Armour + Evasion","ป้องกัน","d"],["60–80","Poison Damage","ดาเมจพิษ","p"],["80–100","Attributes","สเตตหลักเพิ่ม","b"],["100+","Life","Life","d"]],
+ asc:[["Lab 1","Implanted Gems","ได้ช่อง Support เพิ่ม"],["Lab 2","Integrated Efficiency","Attribute ให้ผลเพิ่ม"],["Lab 3","Advanced Thaumaturgy","Gem แรงขึ้น"],["Lab 4","Enhanced Effectiveness","Support แรงขึ้น"]],
+ gear:[["อาวุธ","หน้าไม้ Physical","+Phys %, +ระดับสกิล, Reload Speed",""],["หมวก/เกราะ","Armour / Evasion","Life, Resist",""],["ถุงมือ","Armour / Evasion","Attack Speed, Life",""],["รองเท้า","Armour / Evasion","Movement Speed",""],["แหวน/สร้อย","Jewellery","Chaos Resist, Attributes",""]],
+ shift:"ช่วงต้นผสม Grenade กับ Fragmentation Rounds พอเข้าแมพให้ Fragmentation Rounds เป็นหลัก ใส่ Support ครบจากช่องเพิ่มของ Gemling",
+ pros:["ดาเมจระยะใกล้แรงมาก","ยืดหยุ่น ใส่ Support ได้เยอะ"],cons:["ต้องเข้าใกล้พอสมควร","ต้องจัด Attributes"]},
+
+{id:"tactician",name:"Plague Battery",cls:"Mercenary → Tactician",type:"p",icon:"🏰",
+ short:"วางป้อมหน้าไม้ (Ballista) ยิงพิษแทนตัวเอง ตัวเองยืนหลังป้อม ใช้ธงเพิ่มเกราะ ปลอดภัยที่สุดในกลุ่ม",
+ tags:["พิษ","โทเท็ม","Armour","ป้อมยิง"],fit:"ไม่อยากเสี่ยง เล่นชิล",
+ r:{diff:1,aoe:4,tank:5,early:3,late:4,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Gas Grenade","เคลียร์ช่วงต้น",["Chance to Poison"]],
+  ["Artillery Ballista","ป้อมยิงลูกธนูตกจากฟ้า",["Chance to Poison"]],
+  ["Defiance Banner","เกราะ",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Artillery Ballista","สกิลหลัก วางหลายป้อม",["Chance to Poison","Deadly Poison","Magnified Area"]],
+  ["Gas Grenade","เคลียร์ฝูงระหว่างวาง",["Comorbidity"]],
+  ["Herald of Plague","ระเบิดลูกโซ่",[]],
+  ["War Banner","ดาเมจทั้งทีม",[]]]},
+ tree:[["1–20","Totem","โทเท็มเพิ่มและแรงขึ้น","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Armour","ป้องกัน","d"],["60–80","Poison Damage","ดาเมจพิษ","p"],["80–100","Banner","ธงแรงขึ้น","d"],["100+","Area","วงกว้าง","b"]],
+ asc:[["Lab 1","Watchtowers","Ballista เพิ่ม"],["Lab 2","Unbreakable Formation","ธงให้ป้องกันเพิ่ม"],["Lab 3","Suppressing Fire","ศัตรูโดนตรึง"],["Lab 4","Stay Light","ความเร็วเพิ่ม"]],
+ gear:[["อาวุธ","หน้าไม้","+ระดับสกิล Projectile, +Phys %",""],["หมวก/เกราะ","Armour","Life, Resist",""],["ถุงมือ/รองเท้า","Armour","Life, Move Speed",""],["แหวน/สร้อย","Jewellery","Chaos Resist, +ระดับสกิล",""]],
+ shift:"เลเวลแบบ Grenade ก่อน พอได้ Artillery Ballista ให้วางป้อมเป็นหลัก เข้าแมพแล้วลง Ascendancy เพิ่มจำนวนป้อม",
+ pros:["ไม่ต้องเข้าใกล้มอน","ง่ายมาก"],cons:["ช้าเวลาเคลียร์","ต้องวางป้อมใหม่ตลอด"]},
+
+{id:"lich",name:"Contagion Lich",cls:"Witch → Lich",type:"p",icon:"💀",
+ short:"สายเวทพิษ ปล่อยโรคระบาดที่กระโดดจากมอนตัวหนึ่งไปทั้งฝูง แล้วดูดวิญญาณซ้อนดาเมจ ES หนา ยืนไกลได้",
+ tags:["ดาเมจ Chaos ต่อเนื่อง","เวท","Energy Shield","โรคระบาด"],fit:"ชอบเวท ไม่ชอบอาวุธ",
+ r:{diff:3,aoe:5,tank:4,early:4,late:5,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Contagion","ติดโรค มอนตายแล้วโรคกระโดดต่อ",["Magnified Area"]],
+  ["Essence Drain","ยิงลูกดูดชีวิต ดาเมจ Chaos ต่อเนื่อง",[]],
+  ["Raise Zombie","ซอมบี้บังดาเมจ",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Contagion","กระจายทั้งฝูง",["Magnified Area","Comorbidity"]],
+  ["Essence Drain","ดาเมจหลักใส่บอส",["Deadly Poison"]],
+  ["Despair","คำสาปลด Chaos Resist",[]],
+  ["Dark Effigy","โทเท็มยิง Chaos ใส่ตัวที่ติด DoT",[]]]},
+ tree:[["1–20","Chaos","ดาเมจ Chaos","p"],["20–40","Energy Shield","ES","d"],["40–60","DoT","ดาเมจต่อเนื่อง","p"],["60–80","Cast Speed","ร่ายไว","b"],["80–100","Mana / ES","ฟื้น ES","d"],["100+","Curse","คำสาปแรงขึ้น","b"]],
+ asc:[["Lab 1","Eternal Life","ฟื้น ES"],["Lab 2","Rupture the Soul","ศัตรูตายระเบิด"],["Lab 3","Crystalline Phylactery","ช่อง Jewel พิเศษ"],["Lab 4","Necromantic Conduit","ดาเมจ Chaos เพิ่ม"]],
+ gear:[["อาวุธ","คทา/ไม้เท้า","+ระดับสกิล Chaos, Cast Speed",""],["มือรอง","Focus","ES, +ระดับสกิล",""],["หมวก/เกราะ","Energy Shield","ES %, Resist",""],["ถุงมือ/รองเท้า","Energy Shield","ES, Move Speed",""],["แหวน/สร้อย","Jewellery","Chaos Damage, ES",""]],
+ shift:"Contagion + Essence Drain ใช้ได้ตั้งแต่ต้นจนจบ พอเข้าแมพเพิ่ม Despair และ Dark Effigy สำหรับบอส",
+ pros:["เคลียร์ทั้งจอแบบไม่ต้องเล็ง","ยืนไกลได้"],cons:["ไม่ใช่พิษจากอาวุธ เป็นเวท Chaos ต่อเนื่อง","ES แตกแล้วตายไว"]},
+
+{id:"chayula",name:"Void Fist",cls:"Monk → Acolyte of Chayula",type:"p",icon:"🌀",
+ short:"ไม้เท้ามังก์ตีรัวเป็นวง ทุกการตีติดพิษ ใช้ความมืดของ Chayula ดูดซับดาเมจ คล่องตัวมาก",
+ tags:["พิษ","ไม้เท้า","Evasion / ES","ตีรัว"],fit:"ชอบความเร็วระยะประชิด",
+ r:{diff:4,aoe:4,tank:4,early:3,late:5,boss:5},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Falling Thunder","ฟาดคลื่นพลังไปข้างหน้า",["Chance to Poison"]],
+  ["Tempest Flurry","ตีรัวสามจังหวะ",["Chance to Poison"]],
+  ["Whirling Assault","หมุนตัวพุ่งผ่านฝูง",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Whirling Assault","เคลียร์ฝูงพร้อมเคลื่อนที่",["Chance to Poison","Comorbidity","Magnified Area"]],
+  ["Tempest Flurry","ซ้อนพิษใส่บอส",["Deadly Poison"]],
+  ["Herald of Plague","ระเบิดพิษ",[]],
+  ["Ghost Dance","ป้องกัน",[]]]},
+ tree:[["1–20","Quarterstaff","ดาเมจไม้เท้า","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Evasion / ES","ป้องกัน","d"],["60–80","Poison Damage","ดาเมจพิษ","p"],["80–100","Attack Speed","ตีเร็ว","b"],["100+","Life","Life","d"]],
+ asc:[["Lab 1","Embrace the Darkness","ความมืดดูดซับดาเมจแทน Life"],["Lab 2","Grasp of the Void","ดาเมจ Chaos เพิ่ม"],["Lab 3","Waking Dream","ดูดเลือดจาก Chaos"],["Lab 4","Reliquary","บัฟเพิ่ม"]],
+ gear:[["อาวุธ","ไม้เท้า Physical","+Phys %, Attack Speed",""],["หมวก/เกราะ","Evasion / ES","Life, ES",""],["ถุงมือ","Evasion","Attack Speed",""],["รองเท้า","Evasion","Movement Speed",""],["แหวน/สร้อย","Jewellery","Chaos Resist, Life",""]],
+ shift:"ช่วงต้นใช้ Falling Thunder + Tempest Flurry พอเข้าแมพเปลี่ยน Whirling Assault เป็นตัวเคลียร์",
+ pros:["เร็วมาก","ตีบอสแรง"],cons:["ต้องประชิด","ระบบความมืดเข้าใจยาก"]},
+
+{id:"druid",name:"Bloodmaul Bear",cls:"Druid → Shaman",type:"x",icon:"🐻",
+ short:"แปลงร่างเป็นหมีฟาดพื้นเป็นวง ทำเลือดออกทั้งฝูง ร่างหมี Life และเกราะสูง เหมาะกับคนชอบถึกแต่อยากตีแรง",
+ tags:["เลือดออก","แปลงร่างหมี","Armour","Life สูง"],fit:"ชอบแปลงร่าง ถึกๆ",
+ r:{diff:2,aoe:4,tank:5,early:4,late:4,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Maul","ร่างหมีฟาดหนักใส่ศัตรู",["Chance to Bleed"]],
+  ["Rampage","หมีวิ่งชนเป็นวง",["Chance to Bleed"]],
+  ["Entangle","เถาวัลย์ตรึงศัตรู",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Rampage","เคลียร์ฝูง",["Chance to Bleed","Bloodlust","Magnified Area"]],
+  ["Maul","ตีบอส",["Brutality","Heft"]],
+  ["Herald of Blood","ระเบิดลูกโซ่",[]],
+  ["Thrashing Vines","ตรึงศัตรู",[]]]},
+ tree:[["1–20","Shapeshift","ดาเมจร่างแปลง","b"],["20–40","Life + Armour","ป้องกัน","d"],["40–60","Bleed","โอกาสเลือดออก","x"],["60–80","Bleed Damage","ดาเมจเลือดออก","x"],["80–100","Rage","บัฟ Rage","b"],["100+","Area","วงกว้าง","b"]],
+ asc:[["Lab 1","Primal Fury","Rage สูงขึ้น"],["Lab 2","Wild Hide","ร่างแปลงทนขึ้น"],["Lab 3","Bloodied Claws","เลือดออกแรงขึ้น"],["Lab 4","Spirit of the Bear","Life เพิ่ม"]],
+ gear:[["อาวุธ","Talisman Physical","+Phys %, +ระดับสกิล",""],["หมวก/เกราะ","Armour","Life, Resist",""],["ถุงมือ/รองเท้า","Armour","Life, Move Speed",""],["แหวน/สร้อย","Jewellery","Life, Strength",""]],
+ shift:"ใช้ Maul ตลอดช่วงเลเวลอัป พอได้ Rampage ให้ใช้เคลียร์ฝูง เก็บ Maul ไว้ตีบอส",
+ pros:["ถึก Life สูง","ปุ่มน้อย"],cons:["ร่างหมีเคลื่อนที่ช้า","ไอเทมเฉพาะ Druid หายาก"]}
+
+];
+B.sort((a,b)=>a.r.diff-b.r.diff);
+const L={diff:"ความยาก",aoe:"AOE",tank:"ตัวรอด",early:"ต้นเกม",late:"Endgame",boss:"ตีบอส"};
+const DL=["","ง่ายมาก","ง่าย","กลาง","ยาก","ยากมาก"];
 const NC={b:"var(--gold)",p:"var(--poison)",x:"var(--bleed)",d:"#5cb6e6"};
 const col=t=>t==="p"?"var(--poison)":"var(--bleed)";
-const bars=b=>`<div class="bars">${Object.keys(L).map(k=>`<span>${L[k]}</span><i style="--w:${b.r[k]*20}%"></i><em>${b.r[k]}/5</em>`).join("")}</div>`;
+const bars=b=>`<div class="bars">${Object.keys(L).map(k=>`<span>${L[k]}</span><i style="--w:${b.r[k]*20}%${k=="diff"?";--pc:var(--gold)":""}"></i><em>${k=="diff"?DL[b.r[k]]:b.r[k]+"/5"}</em>`).join("")}</div>`;
 const chips=b=>`<div class="chips">${b.tags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div>`;
 const abs=g=>g.map((x,i)=>`<div class="ab"><span class="noic">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p>${x[2].length?`<div class="sup">${x[2].map(s=>`<span>${s}</span>`).join("")}</div>`:""}</div></div>`).join("");
 
-document.getElementById("cards").innerHTML=B.map(b=>`<a class="card" href="#${b.id}" style="--pc:${col(b.type)}"><span class="ic" aria-hidden="true">${b.icon}</span><small>${b.cls}</small><b>${b.name}</b><p>${b.short}</p>${chips(b)}${bars(b)}</a>`).join("");
+const cardsEl=document.getElementById("cards");let flt="all";
+const fOk=b=>flt==="all"||(flt==="easy"?b.r.diff<=2:b.type===flt);
+function drawCards(){cardsEl.innerHTML=B.filter(fOk).map(b=>`<a class="card" href="#${b.id}" style="--pc:${col(b.type)}"><span class="ic" aria-hidden="true">${b.icon}</span><small>${b.cls}</small><b>${b.name}</b><p>${b.short}</p>${chips(b)}${bars(b)}</a>`).join("");
+ document.querySelectorAll("#flt button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===flt))}
+document.getElementById("flt").onclick=e=>{const t=e.target.closest("button");if(t){flt=t.dataset.f;drawCards()}};drawCards();
 const star=n=>`<span class="st">${"★".repeat(n)}<span style="opacity:.25">${"★".repeat(5-n)}</span></span>`;
-document.getElementById("cmp").innerHTML=`<thead><tr><th>หัวข้อ</th>${B.map(b=>`<th>${b.icon} ${b.name}</th>`).join("")}</tr></thead><tbody>${Object.keys(L).map(k=>`<tr><td>${L[k]}</td>${B.map(b=>`<td data-l="${b.name}">${star(b.r[k])}</td>`).join("")}</tr>`).join("")}<tr><td>เหมาะกับ</td><td data-l="${B[0].name}">ชอบวิ่งเร็ว เคลียร์ไว</td><td data-l="${B[1].name}">ชอบบวกประชิด ตีบอส</td><td data-l="${B[2].name}">มือใหม่ อยากตายยาก</td></tr></tbody>`;
+const KS=Object.keys(L).filter(k=>k!=="diff");
+document.getElementById("cmp").innerHTML=`<thead><tr><th>บิลด์</th><th>ความยาก</th>${KS.map(k=>`<th>${L[k]}</th>`).join("")}<th>เหมาะกับ</th></tr></thead><tbody>${B.map(b=>`<tr><td><a href="#${b.id}" style="color:${col(b.type)}">${b.icon} ${b.name}</a><br><small class="mut">${b.cls}</small></td><td data-l="ความยาก"><span class="dif d${b.r.diff}">${b.r.diff} · ${DL[b.r.diff]}</span></td>${KS.map(k=>`<td data-l="${L[k]}">${star(b.r[k])}</td>`).join("")}<td data-l="เหมาะกับ">${b.fit}</td></tr>`).join("")}</tbody>`;
 
 document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="v-${b.id}" hidden style="--pc:${col(b.type)}">
  <header><h1>${b.icon} ${b.name} <small>${b.cls}</small></h1><p class="lead">${b.short}</p>${chips(b)}
@@ -248,7 +473,7 @@ document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="
  <section class="sec" id="${b.id}-pc"><h2>ข้อดี / ข้อเสีย</h2><div class="two"><div><h3 style="color:var(--poison)">ข้อดี</h3><ul class="gl">${b.pros.map(p=>`<li>${p}</li>`).join("")}</ul></div><div><h3 style="color:var(--bleed)">ข้อเสีย</h3><ul class="gl">${b.cons.map(p=>`<li>${p}</li>`).join("")}</ul></div></div></section>
 </article>`).join("");
 
-const V=[["home","ภาพรวม 3 บิลด์"],...B.map(b=>[b.id,b.icon+" "+b.name])];
+const V=[["home","ภาพรวม 14 บิลด์"],...B.map(b=>[b.id,b.icon+" "+b.name])];
 const pick=document.getElementById("pick"),prev=document.getElementById("prev"),next=document.getElementById("next");
 pick.innerHTML=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
 let cur="";
