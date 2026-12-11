@@ -72,7 +72,7 @@ a{color:var(--acc)}
 .flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.flt button{font:500 14px var(--display);padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.flt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}:root[data-theme="dark"] .flt button[aria-pressed=true]{color:#06111b}
 .dif{font:500 12.5px var(--display);padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid}.d1,.d2{color:var(--poison)}.d3{color:var(--gold)}.d4,.d5{color:var(--bleed)}
 .dt td a{text-decoration:none;font-weight:600}
-.tmap{position:relative;height:460px;margin:4px 0 10px;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(127,160,200,.10),transparent 70%)}.tmap svg{position:absolute;inset:0;width:100%;height:100%}.tmap text{font-family:var(--display)}:root{--halo:#eef7fb}:root[data-theme="dark"]{--halo:#102236}
+.tmap{position:relative;height:clamp(380px,62vh,640px);margin:4px 0 10px;border-radius:14px;overflow:hidden;background:#07101b;border:1px solid var(--line)}.tmap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.tmap canvas:active{cursor:grabbing}.tctl{position:absolute;right:8px;top:8px;display:flex;gap:4px}.tctl button{font:500 13px var(--display);min-width:36px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(13,22,34,.85);color:#e8eef5;cursor:pointer}.ttip{position:absolute;max-width:260px;padding:8px 10px;border-radius:10px;background:rgba(13,22,34,.95);color:#e8eef5;border:1px solid rgba(255,255,255,.2);font-size:13px;pointer-events:none;white-space:pre-line;z-index:2}.ttip b{font-family:var(--display);display:block;color:#ffd77a}.tload[hidden]{display:none}.tload{position:absolute;inset:0;display:grid;place-items:center;color:#9fb0c3;font-family:var(--display)}:root{--halo:#eef7fb}:root[data-theme="dark"]{--halo:#102236}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .foot{font-size:13px;color:var(--mut);margin-top:18px}
 @media(max-width:560px){.dt{font-size:12.5px}.dt th,.dt td{padding:5px 4px}.pbar select{font-size:18px}.ab{grid-template-columns:36px 1fr}.ab .noic{width:36px;height:36px}
@@ -137,7 +137,7 @@ const B=[
   ["55–75","Poison Damage","ดาเมจพิษ เพิ่มสแตก และพิษอยู่นานขึ้น","p"],
   ["75–95","Energy Shield Hybrid","ข้ามไปฝั่ง Shadow เก็บ ES เป็นเกราะชั้นที่ 2","d"],
   ["95+","Area & Attack Speed","ขยายวงระเบิดและยิงเร็วขึ้น","b"]],
- asc:[["Lab 1","Brew Concoction","ปาขวดยาให้ระเบิดเป็นวง ใช้ชาร์จขวด ไม่ต้องใช้มานา"],["Lab 2","Overwhelming Toxicity","เพิ่มพลังพิษให้แรงขึ้นอีกขั้น"],["Lab 3","Running Assault","วิ่งยิงได้เร็วขึ้นโดยไม่โดนลดความเร็ว"],["Lab 4","Enduring Elixirs","บัฟขวดยาอยู่นานขึ้น ฟื้นตัวดีขึ้น"]],
+ asc:[["Lab 1","Brew Concoction","ปลดล็อกการปาขวดยาระเบิดเป็นวง ใช้ชาร์จขวดแทนมานา"],["Lab 2","Overwhelming Toxicity","ติดพิษพร้อมกันได้ 2 เท่า แต่พิษอยู่สั้นลงครึ่งหนึ่ง"],["Lab 3","Running Assault","ใช้สกิลระหว่างวิ่งช้าลงน้อยลง ไม่โดนสตันหนักตอน Sprint"],["Lab 4","Sustainable Practices","Evasion 60% ช่วยลดดาเมจธาตุด้วย"]],
  gear:[
   ["อาวุธ","ธนู Physical ฐานสูง","+Phys %, +ระดับสกิล Projectile, Attack Speed","ใช้ธนูหายาก (rare) ที่ Phys สูงสุดตลอดทาง"],
   ["Quiver","Quiver","+% โอกาสติดพิษ / Phys ต่อการโจมตี, Life","ช่วงต้นหาอันที่มี Poison Chance"],
@@ -175,7 +175,7 @@ const B=[
   ["55–75","Bleed Damage","ดาเมจเลือดออก ระยะเวลา และ Bleed กับศัตรูที่เคลื่อนที่","x"],
   ["75–95","Armour + Block","Armour และ Block กับโล่เล็ก ข้ามไปฝั่ง Warrior","d"],
   ["95+","Area & Impale","ขยายวง Whirling Slash และ Physical แรงขึ้น","b"]],
- asc:[["Lab 1","Unfurled Finger","ได้ช่องแหวนเพิ่ม 1 วง (สเตตเพิ่มฟรี)"],["Lab 2","Sanguine Rites","ฟื้นเลือดจากศัตรูที่เลือดออก"],["Lab 3","Blood Barbs","เพิ่มพลังเลือดออกให้แรงขึ้น"],["Lab 4","Ritual Cadence","บัฟสะสมจากการฆ่า"]],
+ asc:[["Lab 1","Unfurled Finger","ได้ช่องแหวนเพิ่ม 1 วง"],["Lab 2","Wildwood Persistence","ดาเมจธาตุช่วยเพิ่มแรงเลือดออก ฟื้นเลือดเร็วขึ้นตอนเลือดน้อย"],["Lab 3","Corrupted Lifeforce","ได้สกิล Blood Boil และดาเมจเพิ่ม 15% ใส่ศัตรูที่โดน"],["Lab 4","Mystic Attunement","แหวนและสร้อยให้ค่าเพิ่ม 25%"]],
  gear:[
   ["อาวุธ","หอก Physical ฐานสูง","+Phys %, Phys ต่อการโจมตี, +ระดับสกิล Melee","หอกคือดาเมจทั้งหมด อัปก่อนทุกช่อง"],
   ["มือรอง","Buckler (โล่เล็ก)","Block, Life, Resist","จำเป็นสำหรับ Parry"],
@@ -213,7 +213,7 @@ const B=[
   ["55–75","Poison Damage","ดาเมจพิษและสแตกพิษ","p"],
   ["75–95","Grenade Cooldown","ลดคูลดาวน์และเพิ่มจำนวน Grenade","b"],
   ["95+","Life & Resist","ปิดรูป้องกัน Life + Chaos Resist","d"]],
- asc:[["Lab 1","Sorcery Ward","โล่ดูดซับดาเมจธาตุตามค่า Armour/Evasion"],["Lab 2","Pitiless Killer","ฆ่าศัตรูที่เลือดเหลือน้อยทันที (Culling)"],["Lab 3","Zealous Inquisition","ศัตรูที่ตายมีโอกาสระเบิดใส่ตัวข้างๆ"],["Lab 4","Witchbane","ดาเมจแรงขึ้นกับศัตรูที่เลือดไม่เต็ม"]],
+ asc:[["Lab 1","Obsessive Rituals","ได้สกิล Sorcery Ward (โล่ดูดซับดาเมจ) แลกกับ Armour/Evasion ลดครึ่ง"],["Lab 2","Ceremonial Ablution","Sorcery Ward กันดาเมจ Physical และ Chaos ได้ด้วย"],["Lab 3","Pitiless Killer","Culling Strike ฆ่าศัตรูที่เลือดเหลือน้อยทันที"],["Lab 4","Zealous Inquisition","ศัตรูที่ตายมีโอกาส 10% ระเบิดใส่ตัวข้างๆ"]],
  gear:[
   ["อาวุธ","หน้าไม้ Physical ฐานสูง","+Phys %, +ระดับสกิล Projectile, Attack Speed","Grenade ใช้ดาเมจจากหน้าไม้"],
   ["หมวก","Armour / Evasion","Life, Resist","Goldrim ช่วงเลเวลอัป"],
@@ -241,7 +241,7 @@ const B=[
   ["Herald of Plague","มอนตายด้วยพิษแล้วระเบิดต่อ",[]],
   ["Sniper's Mark","มาร์คบอสให้รับดาเมจแรงขึ้น",[]]]},
  tree:[["1–20","Projectile","ดาเมจ Projectile และธนู","b"],["20–40","Poison Chance","โอกาสติดพิษถึง 100%","p"],["40–60","Evasion + Life","Evasion และ Life ฝั่ง Ranger","d"],["60–80","Poison Damage","ดาเมจพิษและจำนวนสแตก","p"],["80–100","Movement","ความเร็ววิ่งและ Evasion เพิ่ม","d"],["100+","Projectile Speed","ยิงเร็วขึ้นและ Area","b"]],
- asc:[["Lab 1","Endless Munitions","ยิง Projectile เพิ่ม 1 ลูก"],["Lab 2","Tailwind","สะสมบัฟความเร็วและ Evasion"],["Lab 3","Far Shot","ดาเมจแรงขึ้นตามระยะห่าง"],["Lab 4","Gathering Winds","บัฟ Tailwind อยู่นานขึ้น"]],
+ asc:[["Lab 1","Endless Munitions","ยิง Projectile เพิ่ม 1 ลูก"],["Lab 2","Gathering Winds","ได้ Tailwind ทุกครั้งที่ใช้สกิล"],["Lab 3","Bullseye","ใช้ Mark แล้วศัตรูติด Critical Weakness"],["Lab 4","Avidity","มีโอกาสได้ Frenzy Charge เพิ่ม"]],
  gear:[["อาวุธ","ธนู Physical ฐานสูง","+Phys %, +ระดับสกิล Projectile, Attack Speed",""],["Quiver","Quiver","Poison Chance, Phys ต่อการโจมตี",""],["หมวก/เกราะ","Evasion","Life, Evasion %, Resist","Goldrim / Tabula Rasa ช่วงต้น"],["ถุงมือ","Evasion","Attack Speed, Life",""],["รองเท้า","Evasion","Movement Speed 30%+, Life","Wanderlust ช่วงต้น"],["แหวน ×2","Ring","Chaos Resist, Life",""],["สร้อย","Amulet","+ระดับสกิล Projectile",""],["เข็มขัด","Belt","Life, Resist",""]],
  shift:"เลเวลอัปด้วย Poisonburst Arrow เหมือนสาย Pathfinder พอได้ Endless Munitions ให้สลับ Toxic Growth เป็นหลัก แล้วเพิ่ม Sniper's Mark ไว้ตีบอส",
  pros:["เคลียร์จอเร็วมาก","ยิงจากระยะไกล ปลอดภัย"],cons:["ทนน้อย โดนบอสคอมโบแล้วเจ็บ","ตีบอสช้ากว่าสายอื่น"]},
@@ -260,7 +260,7 @@ const B=[
   ["Plague Bearer","ออร่าพิษรอบตัวตอนตีบอส",[]],
   ["Ghost Dance","เกราะ ES ฟื้นเองจาก Evasion",[]]]},
  tree:[["1–20","Flask Charges","ชาร์จขวดเพิ่มและฟื้นชาร์จเร็ว","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Evasion / ES","ป้องกันผสม","d"],["60–80","Poison Damage","ดาเมจพิษและสแตก","p"],["80–100","Flask Effect","ขวดแรงขึ้นและอยู่นาน","d"],["100+","Area","ขยายวงระเบิด","b"]],
- asc:[["Lab 1","Brew Concoction","ปลดล็อกการปาขวดเป็นสกิลหลัก"],["Lab 2","Overwhelming Toxicity","พิษแรงขึ้น"],["Lab 3","Enduring Elixirs","บัฟขวดอยู่นานขึ้น"],["Lab 4","Running Assault","วิ่งยิงไม่ช้าลง"]],
+ asc:[["Lab 1","Brew Concoction","ปลดล็อกการปาขวดยาเป็นสกิลหลัก"],["Lab 2","Overwhelming Toxicity","ติดพิษพร้อมกันได้ 2 เท่า แต่พิษอยู่สั้นลง"],["Lab 3","Enduring Elixirs","ผลขวด Life ไม่หายแม้เลือดเต็ม"],["Lab 4","Traveller's Wisdom","โหนด Attribute ให้ดาเมจหรือเกราะแทนได้"]],
  gear:[["อาวุธ","ธนูอะไรก็ได้","+ระดับสกิล, ชาร์จขวด","ดาเมจไม่ขึ้นกับอาวุธ"],["หมวก/เกราะ","Evasion / ES","Life, ES, Resist",""],["ถุงมือ","Evasion / ES","Life, Resist",""],["รองเท้า","Evasion","Movement Speed, Life",""],["เข็มขัด","Belt","ชาร์จขวด, Flask Effect, Life","ชิ้นสำคัญที่สุด"],["ขวด Life/Mana","Flask","ชาร์จเพิ่ม, ฟื้นเร็ว","ขวดคือกระสุน"],["แหวน/สร้อย","Jewellery","Chaos Resist, Life, ดาเมจ Chaos",""]],
  shift:"เลเวลแบบธนูพิษปกติจนได้ Brew Concoction จาก Lab แรก แล้วเปลี่ยนเป็น Poisonous Concoction ทันที ไม่ต้องหาธนูดีอีกเลย",
  pros:["ไม่ต้องลงทุนอาวุธ","ขวดฟื้นเลือดตลอด"],cons:["ต้นเกมก่อนได้ Lab ยังธรรมดา","ต้องดูแลชาร์จขวด"]},
@@ -280,7 +280,7 @@ const B=[
   ["Bloodhound's Mark","เลือดออกกระจายไปตัวรอบๆ",[]],
   ["Herald of Blood","ระเบิดลูกโซ่",[]]]},
  tree:[["1–20","Spear","ดาเมจหอก","b"],["20–40","Bleed Chance","โอกาสเลือดออก","x"],["40–60","Evasion + Leech","Evasion และดูดเลือด","d"],["60–80","Critical","คริติคอล + Accuracy","b"],["80–100","Bleed Damage","ดาเมจเลือดออก","x"],["100+","Life","Life และ Resist","d"]],
- asc:[["Lab 1","Critical Strategy","Accuracy ส่วนเกินแปลงเป็นคริ"],["Lab 2","Predatory Instinct","ดาเมจแรงกับศัตรูที่ติดมาร์ค"],["Lab 3","Infused Limits","ฟื้นเลือดและมานาไวขึ้น"],["Lab 4","Azmeri Brew","บัฟจากขวด"]],
+ asc:[["Lab 1","Critical Strike","Accuracy เกิน 100% แปลงเป็นโอกาสคริติคอล"],["Lab 2","Penetrate","ได้ดาเมจ Physical เพิ่มตาม Accuracy บนอาวุธ"],["Lab 3","Predatory Instinct","เปิดจุดอ่อนบอส ดาเมจใส่จุดอ่อนแรงขึ้น 25%"],["Lab 4","Azmeri Brew","ขวด Life ฟื้นมานา ขวดมานาฟื้น Life"]],
  gear:[["อาวุธ","หอก Physical ฐานสูง","+Phys %, Crit, +ระดับสกิล Melee",""],["มือรอง","Buckler","Block, Life",""],["หมวก/เกราะ","Evasion","Life, Evasion %, Resist",""],["ถุงมือ","Evasion","Accuracy, Attack Speed, Life Leech",""],["รองเท้า","Evasion","Movement Speed, Life",""],["แหวน ×2","Ring","Accuracy, Life, Resist",""],["สร้อย","Amulet","Crit Multiplier, +ระดับสกิล",""]],
  shift:"เลเวลแบบเดียวกับ Blood Hunter ช่วงต้น พอเข้าแมพเน้น Accuracy ให้คริติคอลจาก Ascendancy ทำงาน แล้วใช้ Blood Hunt ฆ่าบอส",
  pros:["ตีบอสแรงมาก","เร็วกว่าสาย Ritualist"],cons:["ต้องหา Accuracy","ประชิดบอสตลอด"]},
@@ -300,7 +300,7 @@ const B=[
   ["Herald of Blood","ระเบิดลูกโซ่",[]],
   ["Defiance Banner","เกราะเพิ่ม",[]]]},
  tree:[["1–20","Mace & Slam","ดาเมจค้อนและสแลม","b"],["20–40","Armour + Life","เกราะหนาก่อน","d"],["40–60","Bleed Chance","โอกาสเลือดออก","x"],["60–80","Bleed Damage","ดาเมจเลือดออก","x"],["80–100","Area","ขยายวงสแลม","b"],["100+","Stun","สตันบอส","b"]],
- asc:[["Lab 1","Stone Skin","Armour เพิ่มจาก Strength"],["Lab 2","Earthbreaker","สแลมมี Aftershock"],["Lab 3","Colossal Capacity","Life และ Strength เพิ่ม"],["Lab 4","Mysterious Lineage","บัฟจากเกราะตัว"]],
+ asc:[["Lab 1","Stone Skin","Armour จากเกราะตัวเพิ่ม 50%"],["Lab 2","Earthbreaker","สแลมมีโอกาส 35% เกิด Aftershock"],["Lab 3","Mysterious Lineage","Life สูงสุดเพิ่ม 15%"],["Lab 4","Hulking Form","โหนดเล็กบนทรีให้ผลเพิ่ม 50%"]],
  gear:[["อาวุธ","ค้อน 2 มือ Physical สูง","+Phys %, +ระดับสกิล Melee",""],["หมวก/เกราะ","Armour","Life สูง, Armour %, Resist",""],["ถุงมือ","Armour","Phys ต่อการโจมตี, Life",""],["รองเท้า","Armour","Movement Speed, Life",""],["แหวน ×2","Ring","Life, Resist, Strength",""],["สร้อย","Amulet","+ระดับสกิล Melee",""],["เข็มขัด","Belt","Life, Armour",""]],
  shift:"เลเวลด้วย Rolling Slam ช่วงต้น พอได้ Earthquake (ราว Act 2) ให้เปลี่ยนเป็นหลัก แล้วใส่ Earthshatter สำหรับบอส",
  pros:["ทนที่สุดกลุ่มหนึ่ง","ง่ายที่สุด กดสกิลเดียวจบ"],cons:["ตีช้า เดินช้า","สแลมดีเลย์ต้องกะจังหวะ"]},
@@ -320,7 +320,7 @@ const B=[
   ["Ancestral Warrior Totem","โทเท็มช่วยตี",["Chance to Bleed"]],
   ["Herald of Blood","ระเบิดต่อ",[]]]},
  tree:[["1–20","Warcry","Warcry แรงขึ้น คูลดาวน์ลด","b"],["20–40","Armour + Block","ป้องกัน","d"],["40–60","Bleed","โอกาสและดาเมจเลือดออก","x"],["60–80","Totem","โทเท็มทนและแรงขึ้น","b"],["80–100","Life","Life","d"],["100+","Area","วงกว้างขึ้น","b"]],
- asc:[["Lab 1","Warcaller's Bellow","Warcry ทำให้ศพระเบิด"],["Lab 2","Answered Call","โทเท็มเพิ่ม"],["Lab 3","Renly's Training","Block จากโล่"],["Lab 4","Anvil's Weight","สตันง่ายขึ้น"]],
+ asc:[["Lab 1","Warcaller's Bellow","Warcry ทำให้ศพระเบิด และไม่ติดคูลดาวน์"],["Lab 2","Answered Call","โทเท็มเพิ่ม 1 และเรียกวิญญาณบรรพบุรุษมาช่วย"],["Lab 3","Renly's Training","ได้ Block 35% จากโล่"],["Lab 4","Anvil's Weight","ทุบเกราะศัตรูตามดาเมจที่ทำ"]],
  gear:[["อาวุธ","ขวาน/ค้อน Physical","+Phys %, +ระดับสกิล",""],["มือรอง","Shield","Block, Life","ถ้าเล่น 1 มือ"],["หมวก/เกราะ","Armour","Life, Armour %",""],["ถุงมือ/รองเท้า","Armour","Life, Resist, Move Speed",""],["แหวน/สร้อย","Jewellery","Life, Resist, Strength",""]],
  shift:"ช่วงต้นใช้ Boneshatter + Infernal Cry พอได้ Warcaller's Bellow สลับเป็น Rolling Slam + Seismic Cry ให้ศพระเบิดทั้งจอ",
  pros:["เคลียร์แมพมันส์มาก","ถึกมาก"],cons:["ปุ่มเยอะ ต้องกดตามจังหวะ","บอสเดี่ยวไม่มีศพให้ระเบิด"]},
@@ -339,8 +339,8 @@ const B=[
   ["Herald of Blood","ระเบิดต่อ",[]],
   ["Defiance Banner","เกราะเพิ่ม",[]]]},
  tree:[["1–20","Mace","ดาเมจค้อน","b"],["20–40","Armour","เกราะ","d"],["40–60","Bleed","โอกาสเลือดออก","x"],["60–80","Bleed Damage","ดาเมจเลือดออก","x"],["80–100","Life","Life","d"],["100+","Area","วงกว้าง","b"]],
- asc:[["Lab 1","Smith's Masterwork","เกราะตัวได้ค่าพิเศษเพิ่ม"],["Lab 2","Molten Shell","เกราะหนาขึ้นอีก"],["Lab 3","Forged Resistances","Resist สูงสุดเพิ่ม"],["Lab 4","Kitava's Ember","ดาเมจไฟเสริม"]],
- gear:[["อาวุธ","ค้อน Physical","+Phys %, +ระดับสกิล",""],["เกราะ","Armour ฐานสูงสุด","Life, Armour %","ได้ค่าเพิ่มจาก Ascendancy"],["หมวก/ถุงมือ/รองเท้า","Armour","Life, Resist",""],["แหวน/สร้อย","Jewellery","Life, Phys ต่อการโจมตี",""]],
+ asc:[["Lab 1","Smith's Masterwork","ต้องใส่เกราะตัวสีขาว (Normal) ได้ Armour +200 ต่อ Notable ที่ต่อกัน"],["Lab 2","Flowing Metal","Armour ใช้กันดาเมจธาตุได้ 50%"],["Lab 3","Forged in Flame","Max Fire Resist ช่วยเพิ่ม Max Cold/Lightning ด้วย"],["Lab 4","Heatproofing","ไม่ติดสถานะดาเมจต่อเนื่อง"]],
+ gear:[["อาวุธ","ค้อน Physical","+Phys %, +ระดับสกิล",""],["เกราะ","Armour สีขาว (Normal)","ฐาน Armour สูงสุดที่หาได้","Smith's Masterwork บังคับใช้เกราะ Normal แต่ Ascendancy ใส่ค่าให้เอง"],["หมวก/ถุงมือ/รองเท้า","Armour","Life, Resist",""],["แหวน/สร้อย","Jewellery","Life, Phys ต่อการโจมตี",""]],
  shift:"ใช้ Rolling Slam ทั้งช่วงเลเวลอัป เข้าแมพแล้วสลับ Earthquake และใช้ Hammer of the Gods ตีบอส",
  pros:["ไม่ต้องเก็บ Resist มาก","ตายยาก"],cons:["ดาเมจกลางๆ","ช้า"]},
 
@@ -358,7 +358,7 @@ const B=[
   ["Herald of Plague","ระเบิดลูกโซ่",[]],
   ["Defiance Banner","เกราะ",[]]]},
  tree:[["1–20","Crossbow","ดาเมจหน้าไม้","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Armour + Evasion","ป้องกัน","d"],["60–80","Poison Damage","ดาเมจพิษ","p"],["80–100","Attributes","สเตตหลักเพิ่ม","b"],["100+","Life","Life","d"]],
- asc:[["Lab 1","Implanted Gems","ได้ช่อง Support เพิ่ม"],["Lab 2","Integrated Efficiency","Attribute ให้ผลเพิ่ม"],["Lab 3","Advanced Thaumaturgy","Gem แรงขึ้น"],["Lab 4","Enhanced Effectiveness","Support แรงขึ้น"]],
+ asc:[["Lab 1","Implanted Gems","ได้ช่อง Support Gem เพิ่ม"],["Lab 2","Integrated Efficiency","สกิลแรงขึ้นตามจำนวน Support แต่ละสี"],["Lab 3","Adaptive Capability","ใช้ Attribute สูงสุดแทนค่าที่ Gem ต้องการได้"],["Lab 4","Advanced Thaumaturgy","Quality ของ Gem ให้ผลพิเศษเพิ่ม"]],
  gear:[["อาวุธ","หน้าไม้ Physical","+Phys %, +ระดับสกิล, Reload Speed",""],["หมวก/เกราะ","Armour / Evasion","Life, Resist",""],["ถุงมือ","Armour / Evasion","Attack Speed, Life",""],["รองเท้า","Armour / Evasion","Movement Speed",""],["แหวน/สร้อย","Jewellery","Chaos Resist, Attributes",""]],
  shift:"ช่วงต้นผสม Grenade กับ Fragmentation Rounds พอเข้าแมพให้ Fragmentation Rounds เป็นหลัก ใส่ Support ครบจากช่องเพิ่มของ Gemling",
  pros:["ดาเมจระยะใกล้แรงมาก","ยืดหยุ่น ใส่ Support ได้เยอะ"],cons:["ต้องเข้าใกล้พอสมควร","ต้องจัด Attributes"]},
@@ -377,7 +377,7 @@ const B=[
   ["Herald of Plague","ระเบิดลูกโซ่",[]],
   ["War Banner","ดาเมจทั้งทีม",[]]]},
  tree:[["1–20","Totem","โทเท็มเพิ่มและแรงขึ้น","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Armour","ป้องกัน","d"],["60–80","Poison Damage","ดาเมจพิษ","p"],["80–100","Banner","ธงแรงขึ้น","d"],["100+","Area","วงกว้าง","b"]],
- asc:[["Lab 1","Watchtowers","Ballista เพิ่ม"],["Lab 2","Unbreakable Formation","ธงให้ป้องกันเพิ่ม"],["Lab 3","Suppressing Fire","ศัตรูโดนตรึง"],["Lab 4","Stay Light","ความเร็วเพิ่ม"]],
+ asc:[["Lab 1","Cannons, Ready!","โทเท็มเพิ่ม 1 ยิงเร็วขึ้น 30% และยิงตามเรา"],["Lab 2","Strategic Embankments","โทเท็มปล่อยออร่าป้องกัน"],["Lab 3","Stay Light, Use Cover","Armour ป้องกันได้ 2 เท่า ศัตรูยิงพลาดเมื่ออยู่ไกล"],["Lab 4","Suppressing Fire","สะสมการตรึงศัตรูเร็วขึ้น 40%"]],
  gear:[["อาวุธ","หน้าไม้","+ระดับสกิล Projectile, +Phys %",""],["หมวก/เกราะ","Armour","Life, Resist",""],["ถุงมือ/รองเท้า","Armour","Life, Move Speed",""],["แหวน/สร้อย","Jewellery","Chaos Resist, +ระดับสกิล",""]],
  shift:"เลเวลแบบ Grenade ก่อน พอได้ Artillery Ballista ให้วางป้อมเป็นหลัก เข้าแมพแล้วลง Ascendancy เพิ่มจำนวนป้อม",
  pros:["ไม่ต้องเข้าใกล้มอน","ง่ายมาก"],cons:["ช้าเวลาเคลียร์","ต้องวางป้อมใหม่ตลอด"]},
@@ -396,13 +396,13 @@ const B=[
   ["Despair","คำสาปลด Chaos Resist",[]],
   ["Dark Effigy","โทเท็มยิง Chaos ใส่ตัวที่ติด DoT",[]]]},
  tree:[["1–20","Chaos","ดาเมจ Chaos","p"],["20–40","Energy Shield","ES","d"],["40–60","DoT","ดาเมจต่อเนื่อง","p"],["60–80","Cast Speed","ร่ายไว","b"],["80–100","Mana / ES","ฟื้น ES","d"],["100+","Curse","คำสาปแรงขึ้น","b"]],
- asc:[["Lab 1","Eternal Life","ฟื้น ES"],["Lab 2","Rupture the Soul","ศัตรูตายระเบิด"],["Lab 3","Crystalline Phylactery","ช่อง Jewel พิเศษ"],["Lab 4","Necromantic Conduit","ดาเมจ Chaos เพิ่ม"]],
+ asc:[["Lab 1","Eternal Life","Life ไม่ลดตราบที่ยังมี Energy Shield"],["Lab 2","Rupture the Soul","ศัตรูที่ติดคำสาปตายแล้วมีโอกาสระเบิด Chaos"],["Lab 3","Crystalline Phylactery","ได้ช่องใส่ Jewel พิเศษ ผล Jewel เพิ่ม 2 เท่า"],["Lab 4","Incessant Cacophony","คำสาปไม่หมดเวลา และใส่คำสาปได้เพิ่ม 1"]],
  gear:[["อาวุธ","คทา/ไม้เท้า","+ระดับสกิล Chaos, Cast Speed",""],["มือรอง","Focus","ES, +ระดับสกิล",""],["หมวก/เกราะ","Energy Shield","ES %, Resist",""],["ถุงมือ/รองเท้า","Energy Shield","ES, Move Speed",""],["แหวน/สร้อย","Jewellery","Chaos Damage, ES",""]],
  shift:"Contagion + Essence Drain ใช้ได้ตั้งแต่ต้นจนจบ พอเข้าแมพเพิ่ม Despair และ Dark Effigy สำหรับบอส",
  pros:["เคลียร์ทั้งจอแบบไม่ต้องเล็ง","ยืนไกลได้"],cons:["ไม่ใช่พิษจากอาวุธ เป็นเวท Chaos ต่อเนื่อง","ES แตกแล้วตายไว"]},
 
 {id:"chayula",name:"Void Fist",cls:"Monk → Acolyte of Chayula",type:"p",icon:"🌀",
- short:"ไม้เท้ามังก์ตีรัวเป็นวง ทุกการตีติดพิษ ใช้ความมืดของ Chayula ดูดซับดาเมจ คล่องตัวมาก",
+ short:"ไม้เท้ามังก์ตีรัวเป็นวง ทุกการตีติดพิษ ดูดเลือดจากดาเมจ Chaos ได้ด้วยพลังของ Chayula คล่องตัวมาก",
  tags:["พิษ","ไม้เท้า","Evasion / ES","ตีรัว"],fit:"ชอบความเร็วระยะประชิด",
  r:{diff:4,aoe:4,tank:4,early:3,late:5,boss:5},
  early:{title:"Act 1 – Interlude",gems:[
@@ -415,10 +415,10 @@ const B=[
   ["Herald of Plague","ระเบิดพิษ",[]],
   ["Ghost Dance","ป้องกัน",[]]]},
  tree:[["1–20","Quarterstaff","ดาเมจไม้เท้า","b"],["20–40","Poison Chance","โอกาสติดพิษ","p"],["40–60","Evasion / ES","ป้องกัน","d"],["60–80","Poison Damage","ดาเมจพิษ","p"],["80–100","Attack Speed","ตีเร็ว","b"],["100+","Life","Life","d"]],
- asc:[["Lab 1","Embrace the Darkness","ความมืดดูดซับดาเมจแทน Life"],["Lab 2","Grasp of the Void","ดาเมจ Chaos เพิ่ม"],["Lab 3","Waking Dream","ดูดเลือดจาก Chaos"],["Lab 4","Reliquary","บัฟเพิ่ม"]],
+ asc:[["Lab 1","Chayula's Gift","Max Chaos Resist +10% และ Chaos Resist ได้ 2 เท่า"],["Lab 2","Sap of Nightmares","ดูดเลือดจากดาเมจ Chaos ได้ด้วย"],["Lab 3","Grasp of the Void","ได้สกิล Void Illusion"],["Lab 4","Herald of the Dreamer","ได้สกิล Herald of Chayula"]],
  gear:[["อาวุธ","ไม้เท้า Physical","+Phys %, Attack Speed",""],["หมวก/เกราะ","Evasion / ES","Life, ES",""],["ถุงมือ","Evasion","Attack Speed",""],["รองเท้า","Evasion","Movement Speed",""],["แหวน/สร้อย","Jewellery","Chaos Resist, Life",""]],
  shift:"ช่วงต้นใช้ Falling Thunder + Tempest Flurry พอเข้าแมพเปลี่ยน Whirling Assault เป็นตัวเคลียร์",
- pros:["เร็วมาก","ตีบอสแรง"],cons:["ต้องประชิด","ระบบความมืดเข้าใจยาก"]},
+ pros:["เร็วมาก","ตีบอสแรง"],cons:["ต้องประชิด","ต้องดัน Chaos Resist ให้สูง"]},
 
 {id:"druid",name:"Bloodmaul Bear",cls:"Druid → Shaman",type:"x",icon:"🐻",
  short:"แปลงร่างเป็นหมีฟาดพื้นเป็นวง ทำเลือดออกทั้งฝูง ร่างหมี Life และเกราะสูง เหมาะกับคนชอบถึกแต่อยากตีแรง",
@@ -434,13 +434,14 @@ const B=[
   ["Herald of Blood","ระเบิดลูกโซ่",[]],
   ["Thrashing Vines","ตรึงศัตรู",[]]]},
  tree:[["1–20","Shapeshift","ดาเมจร่างแปลง","b"],["20–40","Life + Armour","ป้องกัน","d"],["40–60","Bleed","โอกาสเลือดออก","x"],["60–80","Bleed Damage","ดาเมจเลือดออก","x"],["80–100","Rage","บัฟ Rage","b"],["100+","Area","วงกว้าง","b"]],
- asc:[["Lab 1","Primal Fury","Rage สูงขึ้น"],["Lab 2","Wild Hide","ร่างแปลงทนขึ้น"],["Lab 3","Bloodied Claws","เลือดออกแรงขึ้น"],["Lab 4","Spirit of the Bear","Life เพิ่ม"]],
+ asc:[["Lab 1","Furious Wellspring","Rage ไม่ลดเอง และฟื้น Rage 6% ต่อวินาที"],["Lab 2","Reactive Growth","ปรับตัวรับดาเมจธาตุ ลดดาเมจธาตุที่รับ 10%"],["Lab 3","Avatar of Evolution","แปลงดาเมจ Physical ที่รับเป็นธาตุบางส่วน"],["Lab 4","Sacred Flow","ได้ Spirit +40 ต่อช่อง Charm ที่ว่าง"]],
  gear:[["อาวุธ","Talisman Physical","+Phys %, +ระดับสกิล",""],["หมวก/เกราะ","Armour","Life, Resist",""],["ถุงมือ/รองเท้า","Armour","Life, Move Speed",""],["แหวน/สร้อย","Jewellery","Life, Strength",""]],
  shift:"ใช้ Maul ตลอดช่วงเลเวลอัป พอได้ Rampage ให้ใช้เคลียร์ฝูง เก็บ Maul ไว้ตีบอส",
  pros:["ถึก Life สูง","ปุ่มน้อย"],cons:["ร่างหมีเคลื่อนที่ช้า","ไอเทมเฉพาะ Druid หายาก"]}
 
 ];
 B.sort((a,b)=>a.r.diff-b.r.diff);
+const TA={"pathfinder":{"s":"50459","a":["28992","4313","6789","35234","56651","42781","22795","43677","4083","33815","35644","65009","60505","6772","16460","61741","23608","6951","35901","63888","28050","17854","62464","51606","12120","63759","24401","261","5048","14882","34015","54984","11825","27500","55193","10944","33366","26598","32701","29517","63064","30634","24647","43691","21746","31826","55664","34702","50912","49461","18818"],"p":[[["28992","Honed Instincts"],["42781","Clean Shot"]],[["43677","Crippling Toxins"],["61741","Lasting Toxins"]],[["17854","Escape Velocity"],["51606","Freedom of Movement"]],[["63759","Stacking Toxins"],["261","Toxic Sludge"]],[["55193","Subterfuge Mask"],["63064","Mystic Stance"]],[["31826","Long Distance Relationship"],["50912","Imbibed Power"]]]},"ritualist":{"s":"50459","a":["38888","9941","28556","16489","10909","48401","15507","1140","13828","41512","43575","17686","53996","36630","28268","29941","18882","26786","48568","61104","10499","42583","6714","14340","50609","11916","28370","63526","49657","58109","54990","9857","55231","41646","7628","49661","33391","56330","39570","18923","16484","42250","43383","37450","53853","36170","11037","14572","20827","29558"],"p":[[["38888","Unerring Impact"],["41512","Heavy Weaponry"]],[["36630","Non Lethal"],["61104","Staggering Wounds"]],[["10499","Necromantic Ward"],["50609","Hard to Kill"]],[["54990","Bloodletting"],["49661","Perfectly Placed Knife"]],[["43383","Exposed Wounds"],["53853","Backup Plan"]],[["11037","Volatile Catalyst"],["20827","Full Counter"]]]},"witchhunter":{"s":"50986","a":["14602","60191","63526","49657","54417","59881","42500","7741","59915","29514","3109","52274","21755","48635","2843","61318","9736","45037","1019","21274","56978","56608","61741","23608","6951","35901","63888","28050","21280","30047","18882","26786","14340","58109","10998","61396","32354","34433","24009","63759","24401","43677","4083","33815","35644","65009","60505","58714","48429","36169","11037","14572","9535","32555","24963","51850"],"p":[[["14602","Specialised Shots"],["29514","Cluster Bombs"]],[["2843","Tolerant Equipment"],["61741","Lasting Toxins"]],[["10998","Strong Chin"],["32354","Defiance"]],[["63759","Stacking Toxins"],["43677","Crippling Toxins"]],[["58714","Grenadier"],["11037","Volatile Catalyst"]],[["9535","Brinerot Ferocity"],["51850","Path of the Renegade"]]]},"deadeye":{"s":"50459","a":["28992","4313","6789","35234","56651","42781","22795","43677","4083","33815","35644","65009","60505","6772","16460","61741","23608","6951","35901","63888","28050","17854","62464","51606","12120","63759","24401","261","5048","14882","34015","54984","11825","27500","1448","6530","20831","48585","56325","21280"],"p":[[["28992","Honed Instincts"],["42781","Clean Shot"]],[["43677","Crippling Toxins"],["61741","Lasting Toxins"]],[["17854","Escape Velocity"],["51606","Freedom of Movement"]],[["63759","Stacking Toxins"],["261","Toxic Sludge"]],[["1448","Bond of the Cat"],["20831","Catlike Agility"]],[]]},"concoction":{"s":"50459","a":["10053","19470","35987","48401","15507","1140","13828","44527","55397","61741","23608","6951","35901","63888","28050","21280","61312","63759","24401","17854","62464","20831","29843","43677","4083","33815","35644","65009","60505","261","5048","14882","34015","54984","11825","27500","37408","31855","2021","17687","10472","31826","55664","34702","712","65167","12893","24786","24287"],"p":[[["10053","Combat Alchemy"],["44527","Cautious Concoctions"]],[["61741","Lasting Toxins"],["63759","Stacking Toxins"]],[["17854","Escape Velocity"],["20831","Catlike Agility"]],[["43677","Crippling Toxins"],["261","Toxic Sludge"]],[["37408","Staunching"],["2021","Wellspring"]],[["31826","Long Distance Relationship"],["712","Bond of the Ape"]]]},"amazon":{"s":"50459","a":["9227","36677","9240","21225","24786","24287","34015","54984","11825","27500","35901","63888","28050","21280","61312","48401","15507","1140","13828","10265","18910","38369","22817","22962","58848","42714","55724","35987","17854","62464","5802","18049","47374","8904","26400","10648","34908","9089","3994","37951","60034","15207","6330","4378","50362","10554","55279","60992","16568","34702"],"p":[[["9227","Focused Thrust"],["10265","Javelin"]],[["22817","Barbed Head"],["42714","Practised Hunter"]],[["35987","Blur"],["17854","Escape Velocity"]],[["5802","Stand and Deliver"],["8904","Death from Afar"]],[["34908","Staunch Deflection"],["60034","Thrill of the Hunt"]],[["50362","Spring Well"],["60992","Nurturing Guardian"]]]},"titan":{"s":"47175","a":["50253","41493","19674","57703","54811","16725","27373","22928","38323","1207","13397","3936","13980","14693","13937","59777","53719","21387","63114","16845","7721","54232","44659","36629","32416","27726","3896","23708","35393","8693","53405","17330","61927","14515","61938","62498","3446","27082","54990","9857","55231","41646","48670","13241","51921","60014","48079","8248","37629","48305","8406","35426","6015","13233","17517","6898","24766","11257","51299","5710","25429","38103"],"p":[[["50253","Aftershocks"],["13980","Split the Earth"]],[["7721","Relentless"],["32416","Sturdy Metal"]],[["3896","Vale Dweller"],["17330","Perforation"]],[["54990","Bloodletting"],["60014","Scent of Blood"]],[["13233","Radial Force"],["24766","Paranoia"]],[["5710","Brutal"],["25429","Grounded in the Earth"]]]},"warbringer":{"s":"47175","a":["26070","62216","38130","57703","54811","16725","27373","22928","38323","1207","13397","3936","35876","53194","32416","6529","5710","7721","27726","3896","23708","35393","8693","53405","17330","61927","14515","43778","8600","27439","22975","16845","18419","16784","31650","26339","31017","62732","18742","1352","21885","52126","52298","59767","53443","50253","41493","19674"],"p":[[["26070","Bolstering Yell"],["35876","Admonisher"]],[["32416","Sturdy Metal"],["7721","Relentless"]],[["3896","Vale Dweller"],["17330","Perforation"]],[["18419","Tawhoa's Cultivation"],["26339","Ancestral Artifice"]],[["62732","Titan's Determination"],["1352","Unbending"]],[["59767","Reverberating Impact"],["50253","Aftershocks"]]]},"smith":{"s":"47175","a":["2645","526","17791","59777","53719","21387","63114","16845","57703","54811","16725","27373","22928","38323","1207","13397","3936","13980","14693","13937","22626","45227","42111","13482","30136","3896","23708","35393","8693","53405","17330","61927","14515","61938","62498","3446","27082","54990","9857","55231","41646","48670","13241","51921","36629","60014","48079","8248","37629","48305","8406","35426","6015","7721","54232","44659","62732","18742","13233","17517","6898","24766","11257","51299"],"p":[[["2645","Skullcrusher"],["13980","Split the Earth"]],[["22626","Irreparable"],["13482","Punctured Lung"]],[["3896","Vale Dweller"],["17330","Perforation"]],[["54990","Bloodletting"],["60014","Scent of Blood"]],[["7721","Relentless"],["62732","Titan's Determination"]],[["13233","Radial Force"],["24766","Paranoia"]]]},"gemling":{"s":"50986","a":["14602","60191","63526","49657","54417","59881","42500","7741","59915","64119","12311","3995","21274","56978","56608","21755","48635","2843","61318","9736","45037","1019","61741","23608","6951","35901","63888","28050","21280","30047","18882","26786","14340","58109","10998","61396","32354","34433","24009","63759","24401","43677","4083","33815","35644","65009","60505","44605","934","9825","10499","42583","6714","50609","11916","28370"],"p":[[["14602","Specialised Shots"],["64119","Rapid Reload"]],[["2843","Tolerant Equipment"],["61741","Lasting Toxins"]],[["10998","Strong Chin"],["32354","Defiance"]],[["63759","Stacking Toxins"],["43677","Crippling Toxins"]],[["44605","Remorseless"],["934","Natural Immunity"]],[["10499","Necromantic Ward"],["50609","Hard to Kill"]]]},"tactician":{"s":"50986","a":["24438","60568","38172","4882","54811","16725","36629","44659","54232","16168","25374","45969","28510","61438","42350","59779","52348","48121","9417","46748","2843","61318","9736","45037","1019","21274","56978","56608","21755","48635","63526","28370","10247","61741","23608","6951","35901","63888","28050","21280","30047","18882","26786","14340","58109","49657","7721","56910","63759","24401","43677","4083","33815","35644","65009","60505","62455","11752","18801","15182","56388","57616","11037","14572","20827","31869"],"p":[[["24438","Ngamahu's Scorching"],["52348","Tukohama's Fury"]],[["2843","Tolerant Equipment"],["61741","Lasting Toxins"]],[["7721","Relentless"],["56910","Battle-hardened"]],[["63759","Stacking Toxins"],["43677","Crippling Toxins"]],[["62455","Bannerman"],["56388","Reinforced Rallying"]],[["11037","Volatile Catalyst"],["20827","Full Counter"]]]},"lich":{"s":"54447","a":["2138","46604","52454","58387","858","3041","53697","47555","18407","22419","4739","14934","58930","52429","6294","4847","19240","28950","10156","59795","2254","43736","29695","30346","44871","33755","33387","32984","39105","4328","24165","25557","41029","46034","8569","49046","4203","42736","60685","44373","35380","26762","58022","14446","61403","48736","10382","4059","36302","47307","16466","15304","22152","3215","62436","48030","11672","47177","116","6715","41372","30562","13711","8908","21748","54725","56336","21208"],"p":[[["2138","Spiral into Insanity"],["14934","Spiral into Mania"]],[["28950","Devoted Protector"],["2254","Pure Energy"]],[["33755","Instilled Venom"],["44373","Wither Away"]],[["36302","Practiced Signs"],["16466","Mental Alacrity"]],[["3215","Melding"],["116","Insightfulness"]],[["30562","Inner Faith"],["21748","Impending Doom"]]]},"chayula":{"s":"44683","a":["2113","44516","11598","15775","722","31765","57821","51741","16387","17088","11604","56045","61196","8975","53960","17248","55342","10364","37514","4536","55982","3418","12237","5655","41601","44360","64667","53941","17367","19156","12249","12761","38628","53595","29458","28976","14267","30808","2134","1723","50912","49461","18818","29517","32701","21746","43691","24647","7163","45100","56928","62350","63566","42658","27500","35901","63888","28050","60505","65009","1403","37890","31471","7344","58182","49220"],"p":[[["2113","Martial Artistry"],["37514","Whirling Assault"]],[["55982","Necrosectomy"],["41601","Festering Wounds"]],[["53941","Shimmering"],["19156","Immaterial"]],[["38628","Escalating Toxins"],["2134","Toxic Tolerance"]],[["50912","Imbibed Power"],["7163","Stimulants"]],[["1403","Mechanical Genius"],["7344","Life from Death"]]]},"druid":{"s":"61525","a":["48649","31673","41338","37629","48305","52319","45923","50084","57002","47633","62378","22558","55933","40325","36191","10372","48240","59213","60886","60014","48079","8248","3896","23708","35393","8693","53405","17468","22616","51052","54990","9857","55231","41646","48670","13241","51921","36629","16725","27373","17330","61927","14515","43778","8600","61490","38876","31903","35265","51299","53187","35011","10305","49550","4624","61935","55746","14761","45215","24766","11257"],"p":[[["48649","Insulating Hide"],["57002","Rough Carapace"]],[["40325","Resolution"],["48240","Quick Recovery"]],[["60014","Scent of Blood"],["3896","Vale Dweller"]],[["54990","Bloodletting"],["17330","Perforation"]],[["53187","Warlord Berserker"],["49550","Prolonged Fury"]],[["14761","Warlord Leader"],["24766","Paranoia"]]]}};
 const L={diff:"ความยาก",aoe:"AOE",tank:"ตัวรอด",early:"ต้นเกม",late:"Endgame",boss:"ตีบอส"};
 const DL=["","ง่ายมาก","ง่าย","กลาง","ยาก","ยากมาก"];
 const NC={b:"var(--gold)",p:"var(--poison)",x:"var(--bleed)",d:"#5cb6e6"};
@@ -467,8 +468,8 @@ document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="
   <div class="hero"><div class="hh"><span style="font-size:22px">🔥</span><div><b>${b.late.title}</b><small>ชุดหลังเปลี่ยนบิลด์</small></div></div>${abs(b.late.gems)}</div>
  </div><p style="margin:12px 0 0"><b>🔄 จังหวะเปลี่ยนบิลด์:</b> ${b.shift}</p></section>
  <section class="sec tree" id="${b.id}-tr"><h2>สกิลทรี · ลำดับลงแต้ม</h2><p class="mut" style="margin:0 0 6px"><span style="color:var(--gold)">●</span> ดาเมจ &nbsp;<span style="color:${col(b.type)}">●</span> ${b.type=="p"?"พิษ":"เลือดออก"} &nbsp;<span style="color:#5cb6e6">●</span> ป้องกัน</p>
-  <div class="tmap" id="tm-${b.id}"><svg role="img" aria-label="แผนผังเส้นทางสกิลทรีของ ${b.name}"></svg></div><p class="mut" style="margin:0 0 8px">แผนผังจำลอง: เดินตามเส้นจากจุดเริ่ม แต่ละวงคือกลุ่มโหนดที่ต้องเก็บตามลำดับ 1 → 6 · สีบอกประเภทโหนด (ไม่ใช่ตำแหน่งจริงบนสกิลทรีในเกม)</p>
-  ${b.tree.map((t,i)=>`<div class="ab" style="--nc:${NC[t[3]]}"><span class="noic">${i+1}</span><div><b>${t[1]}</b><small>แต้ม ${t[0]}</small><p>${t[2]}</p></div></div>`).join("")}</section>
+  <div class="tmap" id="tm-${b.id}"><canvas aria-label="สกิลทรีของ ${b.name}"></canvas><div class="tctl"><button type="button" data-z="fit">โฟกัสบิลด์</button><button type="button" data-z="all">ทั้งทรี</button><button type="button" data-z="in" aria-label="ซูมเข้า">+</button><button type="button" data-z="out" aria-label="ซูมออก">−</button></div><div class="ttip" hidden></div><div class="tload">กำลังโหลดสกิลทรี…</div></div><p class="mut" style="margin:0 0 8px">สกิลทรีจริงจากข้อมูลทางการของ GGG (v1.0.0) · เส้นทางที่ไฮไลต์เป็นตัวอย่างที่คำนวณให้ ประมาณ ${TA[b.id].a.length} แต้ม แต้มที่เหลือลง Life/Resist ตามสะดวก · ลากเพื่อเลื่อน ซูมด้วยล้อเมาส์หรือสองนิ้ว แตะโหนดเพื่อดูรายละเอียด</p>
+  ${b.tree.map((t,i)=>`<div class="ab" style="--nc:${NC[t[3]]}"><span class="noic">${i+1}</span><div><b>${t[1]}</b><small>แต้ม ${t[0]}</small><p>${t[2]}</p>${TA[b.id].p[i].length?`<p class="mut" style="margin:2px 0 0">โหนดเด่น: ${TA[b.id].p[i].map(x=>x[1]).join(" · ")}</p>`:""}</div></div>`).join("")}</section>
  <section class="sec" id="${b.id}-as"><h2>Ascendancy</h2><table class="dt"><thead><tr><th>ลำดับ</th><th>โหนด</th><th>ผล</th></tr></thead><tbody>${b.asc.map(a=>`<tr><td>${a[0]}</td><td><b>${a[1]}</b></td><td>${a[2]}</td></tr>`).join("")}</tbody></table></section>
  <section class="sec" id="${b.id}-gr"><h2>ของสวมใส่</h2><p class="mut" style="margin:0 0 6px">เรียงสเตตจากสำคัญมากไปน้อย · Resist ธาตุทั้ง 3 ให้ถึง 75% ก่อนเข้าแมพ</p>
   <table class="dt stack"><thead><tr><th>ช่อง</th><th>ฐานของ</th><th>สเตตที่ต้องหา</th><th>หมายเหตุ</th></tr></thead><tbody>${b.gear.map(g=>`<tr><td data-l="ช่อง">${g[0]}</td><td data-l="ฐานของ">${g[1]}</td><td data-l="สเตต">${g[2]}</td><td data-l="หมายเหตุ">${g[3]}</td></tr>`).join("")}</tbody></table></section>
@@ -476,25 +477,53 @@ document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="
 </article>`).join("");
 
 
-function drawTree(){const b=B.find(x=>x.id===cur);if(!b)return;const box=document.getElementById("tm-"+b.id);if(!box)return;
- const s=box.querySelector("svg"),W=box.clientWidth;if(!W)return;
- const sm=W<560,cols=sm?2:3,n=b.tree.length,rows=Math.ceil(n/cols),cw=W/cols,rh=sm?170:200,top=56,H=top+rows*rh;
- if(Math.abs(box.offsetHeight-H)>1){box.style.height=H+"px"}
- const C=b.tree.map((t,i)=>{const r=Math.floor(i/cols),c0=i%cols,c=r%2?cols-1-c0:c0;return[(c+.5)*cw,top+r*rh+(sm?48:56)]});
- const st=[C[0][0],22],all=[st,...C],pc=col(b.type),rr=sm?26:32,cr=sm?15:19;let o="";
- o+=`<path d="${all.map((q,i)=>(i?"L":"M")+q[0]+","+q[1]).join("")}" fill="none" stroke="${pc}" stroke-width="${sm?6:8}" stroke-linejoin="round" opacity=".2"/>`;
- for(let i=1;i<all.length;i++){const [a,c]=[all[i-1],all[i]],d=Math.hypot(c[0]-a[0],c[1]-a[1]),k=Math.max(1,Math.floor((d-2*rr-20)/26));
-  for(let j=1;j<=k;j++){const f=(rr+10+(d-2*rr-20)*j/(k+1))/d;o+=`<circle cx="${a[0]+(c[0]-a[0])*f}" cy="${a[1]+(c[1]-a[1])*f}" r="4" fill="${pc}" opacity=".75"/>`}}
- o+=`<circle cx="${st[0]}" cy="${st[1]}" r="9" fill="${pc}"/><text x="${st[0]+16}" y="${st[1]+1}" dominant-baseline="middle" font-size="${sm?12:13}" font-weight="600" fill="currentColor">เริ่ม ${b.cls.split(" ")[0]}</text>`;
- b.tree.forEach((t,i)=>{const [x,y]=C[i],c=NC[t[3]];
-  o+=`<circle cx="${x}" cy="${y}" r="${rr+14}" fill="${c}" opacity=".08"/>`;
-  for(let j=0;j<6;j++){const a=(j*60-90)*Math.PI/180,nx=x+Math.cos(a)*rr,ny=y+Math.sin(a)*rr,a2=((j+1)*60-90)*Math.PI/180;
-   o+=`<line x1="${nx}" y1="${ny}" x2="${x+Math.cos(a2)*rr}" y2="${y+Math.sin(a2)*rr}" stroke="${c}" stroke-width="2" opacity=".5"/><line x1="${nx}" y1="${ny}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="1.5" opacity=".3"/><circle cx="${nx}" cy="${ny}" r="${sm?4.5:5.5}" fill="${c}"/>`}
-  o+=`<circle cx="${x}" cy="${y}" r="${cr}" fill="var(--panel)" stroke="${c}" stroke-width="3.5"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="${sm?13:15}" font-weight="700" fill="${c}">${i+1}</text>`;
-  const ly=y+rr+(sm?24:28);
-  o+=`<text x="${x}" y="${ly}" text-anchor="middle" font-size="${sm?12.5:15}" font-weight="600" paint-order="stroke" stroke="var(--halo)" stroke-opacity=".9" stroke-width="6" stroke-linejoin="round" fill="currentColor">${t[1]}</text><text x="${x}" y="${ly+(sm?16:19)}" text-anchor="middle" font-size="${sm?11:12.5}" fill="${c}">แต้ม ${t[0]}</text>`;
-  if(!sm)o+=`<text x="${x}" y="${ly+38}" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".7">${t[2]}</text>`});
- s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.style.color="var(--ink)";s.innerHTML=o}
+let TD=null,TDp=null;const TV={};
+function loadTree(){return TDp||(TDp=fetch("poe2-tree.json").then(r=>r.json()).then(d=>{const n=d.nodes,ix={};n.forEach((q,i)=>ix[q[0]]=i);TD={n,e:d.edges,ix};return TD}))}
+function treeState(b,box){if(TV[b.id])return TV[b.id];const t=TA[b.id],al=new Set([t.s,...t.a]),pk={};t.p.forEach((st,i)=>st.forEach(([id])=>pk[id]=i+1));
+ const st={b,box,cv:box.querySelector("canvas"),tip:box.querySelector(".ttip"),al,pk,z:0,x:0,y:0};TV[b.id]=st;bindTree(st);return st}
+function fitTree(st,all){const {n,ix}=TD;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;(all?n.map(q=>q[0]):[...st.al]).forEach(id=>{const q=n[ix[id]];if(!q)return;x0=Math.min(x0,q[1]);x1=Math.max(x1,q[1]);y0=Math.min(y0,q[2]);y1=Math.max(y1,q[2])});
+ const W=st.box.clientWidth,H=st.box.clientHeight;st.x=(x0+x1)/2;st.y=(y0+y1)/2;st.z=Math.min(W/((x1-x0)*1.25+400),H/((y1-y0)*1.25+400))}
+function paintTree(st){if(!TD)return;const {n,e}=TD,c=st.cv,W=st.box.clientWidth,H=st.box.clientHeight,dp=devicePixelRatio||1;
+ if(c.width!==Math.round(W*dp)||c.height!==Math.round(H*dp)){c.width=Math.round(W*dp);c.height=Math.round(H*dp)}
+ const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,W,H);
+ const z=st.z,X=v=>(v-st.x)*z+W/2,Y=v=>(v-st.y)*z+H/2,pc=st.b.type==="p"?"#7be07f":"#ff6b70",k=Math.max(.35,Math.min(1.6,z*18));
+ g.lineWidth=Math.max(.6,1.2*k);g.strokeStyle="rgba(160,180,205,.22)";g.beginPath();
+ for(let i=0;i<e.length;i+=2){const a=n[e[i]],b=n[e[i+1]];g.moveTo(X(a[1]),Y(a[2]));g.lineTo(X(b[1]),Y(b[2]))}g.stroke();
+ g.lineWidth=Math.max(2.5,4*k);g.strokeStyle=pc;g.beginPath();
+ for(let i=0;i<e.length;i+=2){const a=n[e[i]],b=n[e[i+1]];if(st.al.has(a[0])&&st.al.has(b[0])){g.moveTo(X(a[1]),Y(a[2]));g.lineTo(X(b[1]),Y(b[2]))}}g.stroke();
+ const R=[2.2,4.2,3.6,6.5,7];
+ for(const q of n){const x=X(q[1]),y=Y(q[2]);if(x<-20||y<-20||x>W+20||y>H+20)continue;const on=st.al.has(q[0]),r=R[q[3]]*k;
+  g.beginPath();g.arc(x,y,on?r+1:r,0,7);g.fillStyle=on?pc:q[3]===3?"#c9a24a":q[3]===1?"#8fa6c2":q[3]===4?"#e8eef5":"#4d6178";g.fill();
+  if(q[3]>=1&&!on){g.lineWidth=1;g.strokeStyle="rgba(255,255,255,.25)";g.stroke()}}
+ g.font="600 13px Kanit,sans-serif";g.textBaseline="middle";g.lineJoin="round";
+ const lab=(x,y,t,col)=>{g.lineWidth=4;g.strokeStyle="rgba(7,16,27,.95)";g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
+ const s0=n[TD.ix[TA[st.b.id].s]];if(s0)lab(X(s0[1])+12,Y(s0[2]),"เริ่ม "+st.b.cls.split(" ")[0],"#e8eef5");
+ const boxes=[],hit=(a)=>boxes.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]),PK=[];
+ for(const id in st.pk){const q=n[TD.ix[id]];if(!q)continue;const x=X(q[1]),y=Y(q[2]),r=Math.max(9,7*k+4);PK.push([q,x,y,r]);boxes.push([x-r,y-r,x+r,y+r])
+  g.beginPath();g.arc(x,y,r,0,7);g.fillStyle="#07101b";g.fill();g.lineWidth=2.5;g.strokeStyle="#ffd77a";g.stroke();
+  g.fillStyle="#ffd77a";g.textAlign="center";g.fillText(st.pk[id],x,y+1);g.textAlign="left"}
+ for(const [q,x,y,r] of PK){const w=g.measureText(q[4]).width,h=16;
+  for(const [lx,ly] of [[x+r+5,y],[x-r-5-w,y],[x-w/2,y-r-10],[x-w/2,y+r+10],[x+r+5,y-16],[x+r+5,y+16]]){const bb=[lx-2,ly-h/2,lx+w+2,ly+h/2];if(!hit(bb)&&lx>0&&lx+w<W){boxes.push(bb);lab(lx,ly,q[4],"#ffd77a");break}}}}
+function hitTree(st,px,py){const {n}=TD,W=st.box.clientWidth,H=st.box.clientHeight;let best=null,bd=14*14;
+ for(const q of n){const dx=(q[1]-st.x)*st.z+W/2-px,dy=(q[2]-st.y)*st.z+H/2-py,d=dx*dx+dy*dy;if(d<bd){bd=d;best=q}}return best}
+function showTip(st,q,px,py){const t=st.tip;if(!q){t.hidden=true;return}t.textContent="";const b=document.createElement("b");b.textContent=q[4]||"Passive";t.append(b,document.createTextNode(q[5]||""));
+ t.hidden=false;const W=st.box.clientWidth;t.style.left=Math.min(px+14,W-t.offsetWidth-8)+"px";t.style.top=Math.max(8,py-t.offsetHeight-10)+"px"}
+function bindTree(st){const c=st.cv,P=new Map();let moved=0,pd=0;
+ const rel=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const zoomAt=(f,px,py)=>{st.u=1;const W=st.box.clientWidth,H=st.box.clientHeight,wx=(px-W/2)/st.z+st.x,wy=(py-H/2)/st.z+st.y;st.z=Math.max(.008,Math.min(.6,st.z*f));st.x=wx-(px-W/2)/st.z;st.y=wy-(py-H/2)/st.z;paintTree(st)};
+ c.addEventListener("pointerdown",e=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,rel(e));moved=0;if(P.size===2){const [a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ c.addEventListener("pointermove",e=>{const p=rel(e);if(!P.has(e.pointerId)){if(TD&&e.pointerType==="mouse")showTip(st,hitTree(st,...p),...p);return}
+  const o=P.get(e.pointerId);P.set(e.pointerId,p);
+  if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoomAt(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d;moved=9;return}
+  moved+=Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1]);st.u=1;st.x-=(p[0]-o[0])/st.z;st.y-=(p[1]-o[1])/st.z;st.tip.hidden=true;paintTree(st)});
+ const up=e=>{const p=rel(e);if(P.has(e.pointerId)&&moved<6&&TD)showTip(st,hitTree(st,...p),...p);P.delete(e.pointerId);if(P.size<2)pd=0};
+ c.addEventListener("pointerup",up);c.addEventListener("pointercancel",e=>{P.delete(e.pointerId);pd=0});
+ c.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")st.tip.hidden=true});
+ c.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,...rel(e))},{passive:false});
+ st.box.querySelector(".tctl").onclick=e=>{const z=e.target.dataset?.z;if(!z||!TD)return;const W=st.box.clientWidth,H=st.box.clientHeight;
+  if(z==="in")zoomAt(1.4,W/2,H/2);else if(z==="out")zoomAt(1/1.4,W/2,H/2);else{fitTree(st,z==="all");paintTree(st)}}}
+function drawTree(){const b=B.find(x=>x.id===cur);if(!b)return;const box=document.getElementById("tm-"+b.id);if(!box||!box.clientWidth)return;
+ const st=treeState(b,box);loadTree().then(()=>{box.querySelector(".tload").hidden=true;if(!st.z||!st.u)fitTree(st,false);paintTree(st)}).catch(()=>{box.querySelector(".tload").textContent="โหลดสกิลทรีไม่สำเร็จ ลองรีเฟรชหน้า"})}
 const tro=new ResizeObserver(()=>drawTree());document.querySelectorAll(".tmap").forEach(el=>tro.observe(el));
 const V=[["home","ภาพรวม 14 บิลด์"],...B.map(b=>[b.id,b.icon+" "+b.name])];
 const pick=document.getElementById("pick"),prev=document.getElementById("prev"),next=document.getElementById("next");
