@@ -73,16 +73,17 @@ a{color:var(--acc)}
 .dif{font:500 12.5px var(--display);padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid}.d1,.d2{color:var(--poison)}.d3{color:var(--gold)}.d4,.d5{color:var(--bleed)}
 .dt td a{text-decoration:none;font-weight:600}
 .tmap{position:relative;height:clamp(380px,62vh,640px);margin:4px 0 10px;border-radius:14px;overflow:hidden;background:#07101b;border:1px solid var(--line)}.tmap>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.tmap>canvas:active{cursor:grabbing}.tctl{position:absolute;right:8px;top:8px;display:flex;gap:4px}.tctl button{font:500 13px var(--display);min-width:36px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(13,22,34,.85);color:#e8eef5;cursor:pointer}.ttip{position:absolute;max-width:260px;padding:8px 10px;border-radius:10px;background:rgba(13,22,34,.95);color:#e8eef5;border:1px solid rgba(255,255,255,.2);font-size:13px;pointer-events:none;white-space:pre-line;z-index:2}.ttip{display:flex;gap:10px;align-items:flex-start}.ttip[hidden]{display:none}.ttip .tic{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #c9a24a}.ttip b{font-family:var(--display);display:block;color:#ffd77a}.tload[hidden]{display:none}.tload{position:absolute;inset:0;display:grid;place-items:center;color:#9fb0c3;font-family:var(--display)}:root{--halo:#eef7fb}:root[data-theme="dark"]{--halo:#102236}
+.sitenav a.pz-gang{display:none!important}.pbar[hidden]{display:none}.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}.tbar label{font:500 14px var(--display);display:flex;gap:8px;align-items:center}.tbar select,.tbar input{font:16px var(--body);min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.tbar input{flex:1 1 220px}.tmap.big{height:clamp(440px,75vh,860px)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .foot{font-size:13px;color:var(--mut);margin-top:18px}
 @media(max-width:560px){.dt{font-size:12.5px}.dt th,.dt td{padding:5px 4px}.pbar select{font-size:18px}.ab{grid-template-columns:36px 1fr}.ab .noic{width:36px;height:36px}
  .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0 2px 6.5em;white-space:normal!important}.stack td:empty{display:none}.stack td:first-child:not([data-l]){padding-left:0}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mut);font:500 12.5px var(--display)}}
 </style>
 </head><body>
-<nav class="sitenav" aria-label="เมนู"><a class="brand" href="./" style="padding:0 10px 0 8px">PenguinzGear</a><a href="builds">บิลด์</a><a href="affix">ออฟชั่นอุปกรณ์</a><a href="skill-tree">Skill Tree</a><a href="class2">คลาส 2</a><a href="cards">การ์ด</a><a href="spirit">ระบบวิญญาณ</a><a href="farm">ฟาร์ม Nacreon</a><a href="westmobs">มอนตะวันตก</a><a href="tower">หอคอย</a><a href="gear">ข้อมูลอุปกรณ์</a><a href="guide">ไกด์</a><a href="patch">แพทช์</a><a href="boss">เวลาบอส</a><a href="miniboss">มินิบอส</a><a href="autoboss">ออโต้บอส</a><a href="poe2" aria-current="page">POE2</a></nav>
+<nav class="sitenav" aria-label="เมนู POE2"><a class="brand" href="./" style="padding:0 10px 0 8px">PenguinzGear</a><a href="#home" id="nv-b" aria-current="page">บิลด์</a><a href="#tree" id="nv-t">Skill Tree</a><a class="pz-gang" href="penguin-status" hidden tabindex="-1"></a></nav>
 
 <div class="wrap">
-<div class="pbar">
+<div class="pbar" id="pbar">
   <div><small>PATH OF EXILE 2 · เลือกบิลด์</small><select id="pick" aria-label="เลือกบิลด์"></select></div>
   <div class="pnav"><button type="button" id="prev">← ก่อนหน้า</button><button type="button" id="next">ถัดไป →</button></div>
 </div>
@@ -108,6 +109,13 @@ a{color:var(--acc)}
   </div></section>
 </article>
 <div id="builds"></div>
+<article class="view" id="v-tree" hidden>
+  <header><h1>Skill Tree <small>Path of Exile 2 · v1.0.0</small></h1>
+  <p class="lead">สกิลทรีจริงจากข้อมูลทางการของ GGG ลากเพื่อเลื่อน ซูมด้วยล้อเมาส์หรือสองนิ้ว แตะโหนดเพื่อดูรายละเอียด</p></header>
+  <section class="sec"><div class="tbar"><label>เส้นทางบิลด์ <select id="tb"></select></label><input id="tq" type="search" placeholder="ค้นหาโหนด เช่น Poison, Bleed, Life" aria-label="ค้นหาโหนด" autocomplete="off"><span id="tqn" class="mut"></span></div>
+  <div class="tmap big" id="tm-tree"><canvas aria-label="สกิลทรี Path of Exile 2"></canvas><div class="tctl"><button type="button" data-z="fit">โฟกัส</button><button type="button" data-z="all">ทั้งทรี</button><button type="button" data-z="in" aria-label="ซูมเข้า">+</button><button type="button" data-z="out" aria-label="ซูมออก">−</button></div><div class="ttip" hidden></div><div class="tload">กำลังโหลดสกิลทรี…</div></div>
+  <p class="mut" style="margin:8px 0 0">วงสีทองคือโหนดที่ตรงกับคำค้นหา · กด Enter เพื่อซูมไปที่ผลค้นหา</p></section>
+</article>
 <p class="foot">ข้อมูลอิงระบบเกม Path of Exile 2 รุ่นล่าสุดเท่าที่ทราบ ชื่อสกิล ชื่อโหนด และตัวเลขอาจเปลี่ยนตามแพทช์ ให้ตรวจในเกมก่อนลงแต้ม · ลำดับสกิลทรีเป็นแนวทางคร่าวๆ</p>
 </div>
 
@@ -479,14 +487,14 @@ document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="
 
 let TD=null,TDp=null;const TV={};
 function loadTree(){return TDp||(TDp=fetch("poe2-tree.json").then(r=>r.json()).then(d=>{const n=d.nodes,ix={};n.forEach((q,i)=>ix[q[0]]=i);TD={n,e:d.edges,ix,ic:d.icons,fr:d.frames,img:{}};for(const [k,f] of [["a","skills"],["d","skills-disabled"],["f","frame"]]){const im=new Image();im.onload=()=>{TD.img[k]=im;Object.values(TV).forEach(paintTree)};im.src="img/poe2/"+f+".webp"}return TD}))}
-function treeState(b,box){if(TV[b.id])return TV[b.id];const t=TA[b.id],al=new Set([t.s,...t.a]),pk={};t.p.forEach((st,i)=>st.forEach(([id])=>pk[id]=i+1));
- const st={b,box,cv:box.querySelector("canvas"),tip:box.querySelector(".ttip"),al,pk,z:0,x:0,y:0};TV[b.id]=st;bindTree(st);return st}
-function fitTree(st,all){const {n,ix}=TD;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;(all?n.map(q=>q[0]):[...st.al]).forEach(id=>{const q=n[ix[id]];if(!q)return;x0=Math.min(x0,q[1]);x1=Math.max(x1,q[1]);y0=Math.min(y0,q[2]);y1=Math.max(y1,q[2])});
+function setBuild(st,b){st.b=b;st.pk={};if(!b){st.al=new Set();return}const t=TA[b.id];st.al=new Set([t.s,...t.a]);t.p.forEach((x,i)=>x.forEach(([id])=>st.pk[id]=i+1))}
+function treeState(key,b,box){if(TV[key])return TV[key];const st={box,cv:box.querySelector("canvas"),tip:box.querySelector(".ttip"),z:0,x:0,y:0};setBuild(st,b);TV[key]=st;bindTree(st);return st}
+function fitTree(st,all){const {n,ix}=TD;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;(all||!st.al.size?n.map(q=>q[0]):[...st.al]).forEach(id=>{const q=n[ix[id]];if(!q)return;x0=Math.min(x0,q[1]);x1=Math.max(x1,q[1]);y0=Math.min(y0,q[2]);y1=Math.max(y1,q[2])});
  const W=st.box.clientWidth,H=st.box.clientHeight;st.x=(x0+x1)/2;st.y=(y0+y1)/2;st.z=Math.min(W/((x1-x0)*1.25+400),H/((y1-y0)*1.25+400))}
 function paintTree(st){if(!TD)return;const {n,e}=TD,c=st.cv,W=st.box.clientWidth,H=st.box.clientHeight,dp=devicePixelRatio||1;
  if(c.width!==Math.round(W*dp)||c.height!==Math.round(H*dp)){c.width=Math.round(W*dp);c.height=Math.round(H*dp)}
  const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,W,H);
- const z=st.z,X=v=>(v-st.x)*z+W/2,Y=v=>(v-st.y)*z+H/2,pc=st.b.type==="p"?"#7be07f":"#ff6b70",k=Math.max(.35,Math.min(1.6,z*18));
+ const z=st.z,X=v=>(v-st.x)*z+W/2,Y=v=>(v-st.y)*z+H/2,pc=!st.b?"#ffd77a":st.b.type==="p"?"#7be07f":"#ff6b70",k=Math.max(.35,Math.min(1.6,z*18));
  g.lineWidth=Math.max(.6,1.2*k);g.strokeStyle="rgba(160,180,205,.22)";g.beginPath();
  for(let i=0;i<e.length;i+=2){const a=n[e[i]],b=n[e[i+1]];g.moveTo(X(a[1]),Y(a[2]));g.lineTo(X(b[1]),Y(b[2]))}g.stroke();
  g.lineWidth=Math.max(2.5,4*k);g.strokeStyle=pc;g.beginPath();
@@ -504,7 +512,9 @@ function paintTree(st){if(!TD)return;const {n,e}=TD,c=st.cv,W=st.box.clientWidth
   if(t>=1&&!on){g.lineWidth=1;g.strokeStyle="rgba(255,255,255,.25)";g.stroke()}}
  g.font="600 13px Kanit,sans-serif";g.textBaseline="middle";g.lineJoin="round";
  const lab=(x,y,t,col)=>{g.lineWidth=4;g.strokeStyle="rgba(7,16,27,.95)";g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
- const s0=n[TD.ix[TA[st.b.id].s]];if(s0)lab(X(s0[1])+12,Y(s0[2]),"เริ่ม "+st.b.cls.split(" ")[0],"#e8eef5");
+
+ if(st.hl&&st.hl.size){g.lineWidth=3;g.strokeStyle="#ffd77a";for(const i of st.hl){const q=n[i],x=X(q[1]),y=Y(q[2]);if(x<-30||y<-30||x>W+30||y>H+30)continue;g.beginPath();g.arc(x,y,Math.max(8,(pic?WR[q[3]]*z*FS[Math.min(q[3],3)]:R[q[3]]*k)+4),0,7);g.stroke()}}
+ const s0=st.b&&n[TD.ix[TA[st.b.id].s]];if(s0)lab(X(s0[1])+12,Y(s0[2]),"เริ่ม "+st.b.cls.split(" ")[0],"#e8eef5");
  const boxes=[],hit=(a)=>boxes.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]),PK=[];
  for(const id in st.pk){const q=n[TD.ix[id]];if(!q)continue;let x=X(q[1]),y=Y(q[2]);const r=Math.max(9,7*k+4);if(pic){const o=WR[q[3]]*z*FS[Math.min(q[3],3)]*.72;x+=o;y-=o}PK.push([q,x,y,r]);boxes.push([x-r,y-r,x+r,y+r])
   g.beginPath();g.arc(x,y,r,0,7);g.fillStyle="#07101b";g.fill();g.lineWidth=2.5;g.strokeStyle="#ffd77a";g.stroke();
@@ -531,23 +541,33 @@ function bindTree(st){const c=st.cv,P=new Map();let moved=0,pd=0;
  c.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,...rel(e))},{passive:false});
  st.box.querySelector(".tctl").onclick=e=>{const z=e.target.dataset?.z;if(!z||!TD)return;const W=st.box.clientWidth,H=st.box.clientHeight;
   if(z==="in")zoomAt(1.4,W/2,H/2);else if(z==="out")zoomAt(1/1.4,W/2,H/2);else{fitTree(st,z==="all");paintTree(st)}}}
-function drawTree(){const b=B.find(x=>x.id===cur);if(!b)return;const box=document.getElementById("tm-"+b.id);if(!box||!box.clientWidth)return;
- const st=treeState(b,box);loadTree().then(()=>{box.querySelector(".tload").hidden=true;if(!st.z||!st.u)fitTree(st,false);paintTree(st)}).catch(()=>{box.querySelector(".tload").textContent="โหลดสกิลทรีไม่สำเร็จ ลองรีเฟรชหน้า"})}
+function drawTree(){const b=B.find(x=>x.id===cur)||null;if(!b&&cur!=="tree")return;const box=document.getElementById("tm-"+(b?b.id:"tree"));if(!box||!box.clientWidth)return;
+ const st=treeState(b?b.id:"tree",b,box);loadTree().then(()=>{box.querySelector(".tload").hidden=true;if(!st.z||!st.u)fitTree(st,false);paintTree(st)}).catch(()=>{box.querySelector(".tload").textContent="โหลดสกิลทรีไม่สำเร็จ ลองรีเฟรชหน้า"})}
 const tro=new ResizeObserver(()=>drawTree());document.querySelectorAll(".tmap").forEach(el=>tro.observe(el));
 const V=[["home","ภาพรวม 14 บิลด์"],...B.map(b=>[b.id,b.icon+" "+b.name])];
 const pick=document.getElementById("pick"),prev=document.getElementById("prev"),next=document.getElementById("next");
 pick.innerHTML=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
 let cur="";
-function show(id,scroll){const i=Math.max(0,V.findIndex(v=>v[0]===id));id=V[i][0];
+const nvB=document.getElementById("nv-b"),nvT=document.getElementById("nv-t"),pbar=document.getElementById("pbar");
+function navCur(t){(t?nvT:nvB).setAttribute("aria-current","page");(t?nvB:nvT).removeAttribute("aria-current");pbar.hidden=t}
+function showTreeView(){document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-tree");navCur(true);if(cur!=="tree")window.scrollTo(0,0);cur="tree";drawTree()}
+function show(id,scroll){const i=Math.max(0,V.findIndex(v=>v[0]===id));id=V[i][0];navCur(false);
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+id);
  pick.value=id;prev.disabled=i===0;next.disabled=i===V.length-1;
  if(id!==cur&&scroll)window.scrollTo(0,0);cur=id;drawTree()}
-function route(){const h=location.hash.slice(1);const base=V.find(v=>h===v[0]||h.startsWith(v[0]+"-"));show(base?base[0]:"home",!h.includes("-"));
+function route(){const h=location.hash.slice(1);if(h==="tree"){showTreeView();return}const base=V.find(v=>h===v[0]||h.startsWith(v[0]+"-"));show(base?base[0]:"home",!h.includes("-"));
  if(h.includes("-")){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
 const go=id=>{location.hash=id==="home"?"":id;if(id==="home")show("home",true)};
 pick.onchange=()=>go(pick.value);
 prev.onclick=()=>go(V[V.findIndex(v=>v[0]===cur)-1][0]);
 next.onclick=()=>go(V[V.findIndex(v=>v[0]===cur)+1][0]);
+const tb=document.getElementById("tb"),tq=document.getElementById("tq"),tqn=document.getElementById("tqn");
+tb.innerHTML=`<option value="">ไม่แสดง</option>`+B.map(b=>`<option value="${b.id}">${b.icon} ${b.name}</option>`).join("");
+const tst=()=>TV.tree;
+tb.onchange=()=>{const st=tst();if(!st||!TD)return;setBuild(st,B.find(b=>b.id===tb.value)||null);fitTree(st,!st.b);paintTree(st)};
+let tqT=0;tq.oninput=()=>{clearTimeout(tqT);tqT=setTimeout(()=>{const st=tst();if(!st||!TD)return;const v=tq.value.trim().toLowerCase();st.hl=new Set();
+ if(v.length>1)TD.n.forEach((q,i)=>{if((q[4]+" "+q[5]).toLowerCase().includes(v))st.hl.add(i)});tqn.textContent=v.length>1?`พบ ${st.hl.size} โหนด`:"";paintTree(st)},150)};
+tq.onkeydown=e=>{if(e.key!=="Enter")return;const st=tst();if(!st||!st.hl||!st.hl.size)return;const al=st.al;st.al=new Set([...st.hl].map(i=>TD.n[i][0]));fitTree(st,false);st.al=al;st.u=1;paintTree(st)};
 addEventListener("hashchange",route);route();
 }
 </script>
