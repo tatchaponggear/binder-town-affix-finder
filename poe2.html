@@ -75,6 +75,7 @@ a{color:var(--acc)}
 .tmap{position:relative;height:clamp(380px,62vh,640px);margin:4px 0 10px;border-radius:14px;overflow:hidden;background:#07101b;border:1px solid var(--line)}.tmap>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.tmap>canvas:active{cursor:grabbing}.tctl{position:absolute;right:8px;top:8px;display:flex;gap:4px}.tctl button{font:500 13px var(--display);min-width:36px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(13,22,34,.85);color:#e8eef5;cursor:pointer}.ttip{position:absolute;max-width:260px;padding:8px 10px;border-radius:10px;background:rgba(13,22,34,.95);color:#e8eef5;border:1px solid rgba(255,255,255,.2);font-size:13px;pointer-events:none;white-space:pre-line;z-index:2}.ttip{display:flex;gap:10px;align-items:flex-start}.ttip[hidden]{display:none}.ttip .tic{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #c9a24a}.ttip b{font-family:var(--display);display:block;color:#ffd77a}.tload[hidden]{display:none}.tload{position:absolute;inset:0;display:grid;place-items:center;color:#9fb0c3;font-family:var(--display)}:root{--halo:#eef7fb}:root[data-theme="dark"]{--halo:#102236}
 .sitenav a.pz-gang{display:none!important}.pbar[hidden]{display:none}.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}.tbar label{font:500 14px var(--display);display:flex;gap:8px;align-items:center}.tbar select,.tbar input{font:16px var(--body);min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.tbar input{flex:1 1 220px}.tmap.big{height:clamp(440px,75vh,860px)}
 .nwb{font:600 11px var(--display);padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#ff8a3a,#5fd0ff);color:#0f1020;margin-left:4px}
+.ccls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ccls button{font:500 14px var(--display);min-height:38px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.ccls button small{opacity:.7;font-weight:400;margin-left:4px}.ccls button[aria-pressed=true]{background:#5fd0ff;color:#0f1020;border-color:#5fd0ff}.ascg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:6px 0 18px}.asn{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.asn canvas{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #c9a24a}.asn b{display:block;font-family:var(--display)}.asn p{margin:2px 0 0;font-size:14px;white-space:pre-line;opacity:.9}#tasc h3{margin:14px 0 4px;font-family:var(--display)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .foot{font-size:13px;color:var(--mut);margin-top:18px}
 @media(max-width:560px){.dt{font-size:12.5px}.dt th,.dt td{padding:5px 4px}.pbar select{font-size:18px}.ab{grid-template-columns:36px 1fr}.ab .noic{width:36px;height:36px}
@@ -113,9 +114,10 @@ a{color:var(--acc)}
 <article class="view" id="v-tree" hidden>
   <header><h1>Passive Tree <small>Path of Exile 2 · v1.0.0</small></h1>
   <p class="lead">Passive Tree จริงจากข้อมูลทางการของ GGG ลากเพื่อเลื่อน ซูมด้วยล้อเมาส์หรือสองนิ้ว แตะโหนดเพื่อดูรายละเอียด</p></header>
-  <section class="sec"><div class="tbar"><label>เส้นทางบิลด์ <select id="tb"></select></label><input id="tq" type="search" placeholder="ค้นหาโหนด เช่น Poison, Bleed, Life" aria-label="ค้นหาโหนด" autocomplete="off"><span id="tqn" class="mut"></span></div>
+  <section class="sec"><div class="ccls" id="tcls" role="group" aria-label="เลือกอาชีพ"></div><div class="tbar"><label>เส้นทางบิลด์ <select id="tb"></select></label><input id="tq" type="search" placeholder="ค้นหาโหนด เช่น Poison, Bleed, Life" aria-label="ค้นหาโหนด" autocomplete="off"><span id="tqn" class="mut"></span></div>
   <div class="tmap big" id="tm-tree"><canvas aria-label="Passive Tree Path of Exile 2"></canvas><div class="tctl"><button type="button" data-z="fit">โฟกัส</button><button type="button" data-z="all">ทั้งทรี</button><button type="button" data-z="in" aria-label="ซูมเข้า">+</button><button type="button" data-z="out" aria-label="ซูมออก">−</button></div><div class="ttip" hidden></div><div class="tload">กำลังโหลด Passive Tree…</div></div>
-  <p class="mut" style="margin:8px 0 0">วงสีทองคือโหนดที่ตรงกับคำค้นหา · กด Enter เพื่อซูมไปที่ผลค้นหา</p></section>
+  <p class="mut" style="margin:8px 0 0">วงสีฟ้าคือจุดเริ่มของอาชีพที่เลือก · วงสีทองคือโหนดที่ตรงกับคำค้นหา · กด Enter เพื่อซูมไปที่ผลค้นหา</p></section>
+  <section class="sec" id="tasc"><h2>Ascendancy Passive</h2><p class="mut">เลือกอาชีพด้านบนเพื่อดู Passive ของ Ascendancy</p></section>
 </article>
 <p class="foot">ข้อมูลอิงระบบเกม Path of Exile 2 รุ่นล่าสุดเท่าที่ทราบ ชื่อสกิล ชื่อโหนด และตัวเลขอาจเปลี่ยนตามแพทช์ ให้ตรวจในเกมก่อนลงแต้ม · ลำดับ Passive Tree เป็นแนวทางคร่าวๆ</p>
 </div>
@@ -527,7 +529,7 @@ document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="
 
 
 let TD=null,TDp=null;const TV={};
-function loadTree(){return TDp||(TDp=fetch("poe2-tree.json").then(r=>r.json()).then(d=>{const n=d.nodes,ix={};n.forEach((q,i)=>ix[q[0]]=i);TD={n,e:d.edges,ix,ic:d.icons,fr:d.frames,img:{}};for(const [k,f] of [["a","skills"],["d","skills-disabled"],["f","frame"]]){const im=new Image();im.onload=()=>{TD.img[k]=im;Object.values(TV).forEach(paintTree)};im.src="img/poe2/"+f+".webp"}return TD}))}
+function loadTree(){return TDp||(TDp=fetch("poe2-tree.json").then(r=>r.json()).then(d=>{const n=d.nodes,ix={};n.forEach((q,i)=>ix[q[0]]=i);TD={n,e:d.edges,ix,ic:d.icons,fr:d.frames,cl:d.classes||[],img:{}};for(const [k,f] of [["a","skills"],["d","skills-disabled"],["f","frame"]]){const im=new Image();im.onload=()=>{TD.img[k]=im;Object.values(TV).forEach(paintTree)};im.src="img/poe2/"+f+".webp"}return TD}))}
 function setBuild(st,b){st.b=b;st.pk={};if(!b){st.al=new Set();return}const t=TA[b.id];st.al=new Set([t.s,...t.a]);t.p.forEach((x,i)=>x.forEach(([id])=>st.pk[id]=i+1))}
 function treeState(key,b,box){if(TV[key])return TV[key];const st={box,cv:box.querySelector("canvas"),tip:box.querySelector(".ttip"),z:0,x:0,y:0};setBuild(st,b);TV[key]=st;bindTree(st);return st}
 function fitTree(st,all){const {n,ix}=TD;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;(all||!st.al.size?n.map(q=>q[0]):[...st.al]).forEach(id=>{const q=n[ix[id]];if(!q)return;x0=Math.min(x0,q[1]);x1=Math.max(x1,q[1]);y0=Math.min(y0,q[2]);y1=Math.max(y1,q[2])});
@@ -554,6 +556,7 @@ function paintTree(st){if(!TD)return;const {n,e}=TD,c=st.cv,W=st.box.clientWidth
  g.font="600 13px Kanit,sans-serif";g.textBaseline="middle";g.lineJoin="round";
  const lab=(x,y,t,col)=>{g.lineWidth=4;g.strokeStyle="rgba(7,16,27,.95)";g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
 
+ if(st.cs!=null){const q=n[st.cs];if(q){const x=X(q[1]),y=Y(q[2]);g.lineWidth=4;g.strokeStyle="#5fd0ff";const rr=Math.max(14,(pic?WR[4]*z*1.8:R[4]*k)+8);g.beginPath();g.arc(x,y,rr,0,7);g.stroke();lab(x+rr+6,y-rr-4,"เริ่ม "+st.cn,"#5fd0ff")}}
  if(st.hl&&st.hl.size){g.lineWidth=3;g.strokeStyle="#ffd77a";for(const i of st.hl){const q=n[i],x=X(q[1]),y=Y(q[2]);if(x<-30||y<-30||x>W+30||y>H+30)continue;g.beginPath();g.arc(x,y,Math.max(8,(pic?WR[q[3]]*z*FS[Math.min(q[3],3)]:R[q[3]]*k)+4),0,7);g.stroke()}}
  const s0=st.b&&n[TD.ix[TA[st.b.id].s]];if(s0)lab(X(s0[1])+12,Y(s0[2]),"เริ่ม "+st.b.cls.split(" ")[0],"#e8eef5");
  const boxes=[],hit=(a)=>boxes.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]),PK=[];
@@ -609,6 +612,17 @@ tb.onchange=()=>{const st=tst();if(!st||!TD)return;setBuild(st,B.find(b=>b.id===
 let tqT=0;tq.oninput=()=>{clearTimeout(tqT);tqT=setTimeout(()=>{const st=tst();if(!st||!TD)return;const v=tq.value.trim().toLowerCase();st.hl=new Set();
  if(v.length>1)TD.n.forEach((q,i)=>{if((q[4]+" "+q[5]).toLowerCase().includes(v))st.hl.add(i)});tqn.textContent=v.length>1?`พบ ${st.hl.size} โหนด`:"";paintTree(st)},150)};
 tq.onkeydown=e=>{if(e.key!=="Enter")return;const st=tst();if(!st||!st.hl||!st.hl.size)return;const al=st.al;st.al=new Set([...st.hl].map(i=>TD.n[i][0]));fitTree(st,false);st.al=al;st.u=1;paintTree(st)};
+const tcls=document.getElementById("tcls"),tasc=document.getElementById("tasc");let ccur="";
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function icCv(cv,i){if(i<0)return;const go=()=>{if(!TD.img.a)return setTimeout(go,300);const f=TD.ic[i],g=cv.getContext("2d");g.beginPath();g.arc(22,22,21,0,7);g.clip();g.drawImage(TD.img.a,f[0],f[1],f[2],f[3],0,0,44,44)};go()}
+function pickCls(name){const st=tst();const c=TD&&TD.cl.find(x=>x[0]===name);if(!st||!c)return;ccur=name;
+ tcls.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===name));
+ const si=TD.ix[c[2]];st.cs=si;st.cn=c[0];const s0=TD.n[si];
+ if(s0){const near=TD.n.filter(q=>Math.hypot(q[1]-s0[1],q[2]-s0[2])<2600).map(q=>q[0]);const al=st.al;st.al=new Set(near);fitTree(st,false);st.al=al;st.u=1}paintTree(st);
+ tasc.innerHTML=`<h2>Ascendancy Passive · ${esc(c[0])} <small class="mut">${esc(c[1])} · STR ${c[3]} / DEX ${c[4]} / INT ${c[5]}</small></h2>`+c[6].map(a=>`<h3>${esc(a[0])} <small class="mut">${a[1].length} โหนดเด่น</small></h3><div class="ascg">`+a[1].map((q,j)=>`<div class="asn"><canvas width="44" height="44" data-i="${q[2]}"></canvas><div><b>${esc(q[0])}</b><p>${esc(q[1]||"ให้เลือกตัวเลือกพิเศษในเกม")}</p></div></div>`).join("")+`</div>`).join("");
+ tasc.querySelectorAll("canvas[data-i]").forEach(cv=>icCv(cv,+cv.dataset.i))}
+loadTree().then(()=>{tcls.innerHTML=TD.cl.map(c=>`<button type="button" data-c="${esc(c[0])}" aria-pressed="false">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join("");
+ tcls.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(!tst()){drawTree()}pickCls(b.dataset.c)})});
 addEventListener("hashchange",route);route();
 }
 </script>
