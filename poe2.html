@@ -72,6 +72,7 @@ a{color:var(--acc)}
 .flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.flt button{font:500 14px var(--display);padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.flt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}:root[data-theme="dark"] .flt button[aria-pressed=true]{color:#06111b}
 .dif{font:500 12.5px var(--display);padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid}.d1,.d2{color:var(--poison)}.d3{color:var(--gold)}.d4,.d5{color:var(--bleed)}
 .dt td a{text-decoration:none;font-weight:600}
+.tmap{position:relative;height:460px;margin:4px 0 10px;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(127,160,200,.10),transparent 70%)}.tmap svg{position:absolute;inset:0;width:100%;height:100%}.tmap text{font-family:var(--display)}:root{--halo:#eef7fb}:root[data-theme="dark"]{--halo:#102236}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .foot{font-size:13px;color:var(--mut);margin-top:18px}
 @media(max-width:560px){.dt{font-size:12.5px}.dt th,.dt td{padding:5px 4px}.pbar select{font-size:18px}.ab{grid-template-columns:36px 1fr}.ab .noic{width:36px;height:36px}
@@ -466,6 +467,7 @@ document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="
   <div class="hero"><div class="hh"><span style="font-size:22px">🔥</span><div><b>${b.late.title}</b><small>ชุดหลังเปลี่ยนบิลด์</small></div></div>${abs(b.late.gems)}</div>
  </div><p style="margin:12px 0 0"><b>🔄 จังหวะเปลี่ยนบิลด์:</b> ${b.shift}</p></section>
  <section class="sec tree" id="${b.id}-tr"><h2>สกิลทรี · ลำดับลงแต้ม</h2><p class="mut" style="margin:0 0 6px"><span style="color:var(--gold)">●</span> ดาเมจ &nbsp;<span style="color:${col(b.type)}">●</span> ${b.type=="p"?"พิษ":"เลือดออก"} &nbsp;<span style="color:#5cb6e6">●</span> ป้องกัน</p>
+  <div class="tmap" id="tm-${b.id}"><svg role="img" aria-label="แผนผังเส้นทางสกิลทรีของ ${b.name}"></svg></div><p class="mut" style="margin:0 0 8px">แผนผังจำลอง: เดินตามเส้นจากจุดเริ่ม แต่ละวงคือกลุ่มโหนดที่ต้องเก็บตามลำดับ 1 → 6 · สีบอกประเภทโหนด (ไม่ใช่ตำแหน่งจริงบนสกิลทรีในเกม)</p>
   ${b.tree.map((t,i)=>`<div class="ab" style="--nc:${NC[t[3]]}"><span class="noic">${i+1}</span><div><b>${t[1]}</b><small>แต้ม ${t[0]}</small><p>${t[2]}</p></div></div>`).join("")}</section>
  <section class="sec" id="${b.id}-as"><h2>Ascendancy</h2><table class="dt"><thead><tr><th>ลำดับ</th><th>โหนด</th><th>ผล</th></tr></thead><tbody>${b.asc.map(a=>`<tr><td>${a[0]}</td><td><b>${a[1]}</b></td><td>${a[2]}</td></tr>`).join("")}</tbody></table></section>
  <section class="sec" id="${b.id}-gr"><h2>ของสวมใส่</h2><p class="mut" style="margin:0 0 6px">เรียงสเตตจากสำคัญมากไปน้อย · Resist ธาตุทั้ง 3 ให้ถึง 75% ก่อนเข้าแมพ</p>
@@ -473,6 +475,27 @@ document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="
  <section class="sec" id="${b.id}-pc"><h2>ข้อดี / ข้อเสีย</h2><div class="two"><div><h3 style="color:var(--poison)">ข้อดี</h3><ul class="gl">${b.pros.map(p=>`<li>${p}</li>`).join("")}</ul></div><div><h3 style="color:var(--bleed)">ข้อเสีย</h3><ul class="gl">${b.cons.map(p=>`<li>${p}</li>`).join("")}</ul></div></div></section>
 </article>`).join("");
 
+
+function drawTree(){const b=B.find(x=>x.id===cur);if(!b)return;const box=document.getElementById("tm-"+b.id);if(!box)return;
+ const s=box.querySelector("svg"),W=box.clientWidth;if(!W)return;
+ const sm=W<560,cols=sm?2:3,n=b.tree.length,rows=Math.ceil(n/cols),cw=W/cols,rh=sm?170:200,top=56,H=top+rows*rh;
+ if(Math.abs(box.offsetHeight-H)>1){box.style.height=H+"px"}
+ const C=b.tree.map((t,i)=>{const r=Math.floor(i/cols),c0=i%cols,c=r%2?cols-1-c0:c0;return[(c+.5)*cw,top+r*rh+(sm?48:56)]});
+ const st=[C[0][0],22],all=[st,...C],pc=col(b.type),rr=sm?26:32,cr=sm?15:19;let o="";
+ o+=`<path d="${all.map((q,i)=>(i?"L":"M")+q[0]+","+q[1]).join("")}" fill="none" stroke="${pc}" stroke-width="${sm?6:8}" stroke-linejoin="round" opacity=".2"/>`;
+ for(let i=1;i<all.length;i++){const [a,c]=[all[i-1],all[i]],d=Math.hypot(c[0]-a[0],c[1]-a[1]),k=Math.max(1,Math.floor((d-2*rr-20)/26));
+  for(let j=1;j<=k;j++){const f=(rr+10+(d-2*rr-20)*j/(k+1))/d;o+=`<circle cx="${a[0]+(c[0]-a[0])*f}" cy="${a[1]+(c[1]-a[1])*f}" r="4" fill="${pc}" opacity=".75"/>`}}
+ o+=`<circle cx="${st[0]}" cy="${st[1]}" r="9" fill="${pc}"/><text x="${st[0]+16}" y="${st[1]+1}" dominant-baseline="middle" font-size="${sm?12:13}" font-weight="600" fill="currentColor">เริ่ม ${b.cls.split(" ")[0]}</text>`;
+ b.tree.forEach((t,i)=>{const [x,y]=C[i],c=NC[t[3]];
+  o+=`<circle cx="${x}" cy="${y}" r="${rr+14}" fill="${c}" opacity=".08"/>`;
+  for(let j=0;j<6;j++){const a=(j*60-90)*Math.PI/180,nx=x+Math.cos(a)*rr,ny=y+Math.sin(a)*rr,a2=((j+1)*60-90)*Math.PI/180;
+   o+=`<line x1="${nx}" y1="${ny}" x2="${x+Math.cos(a2)*rr}" y2="${y+Math.sin(a2)*rr}" stroke="${c}" stroke-width="2" opacity=".5"/><line x1="${nx}" y1="${ny}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="1.5" opacity=".3"/><circle cx="${nx}" cy="${ny}" r="${sm?4.5:5.5}" fill="${c}"/>`}
+  o+=`<circle cx="${x}" cy="${y}" r="${cr}" fill="var(--panel)" stroke="${c}" stroke-width="3.5"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="${sm?13:15}" font-weight="700" fill="${c}">${i+1}</text>`;
+  const ly=y+rr+(sm?24:28);
+  o+=`<text x="${x}" y="${ly}" text-anchor="middle" font-size="${sm?12.5:15}" font-weight="600" paint-order="stroke" stroke="var(--halo)" stroke-opacity=".9" stroke-width="6" stroke-linejoin="round" fill="currentColor">${t[1]}</text><text x="${x}" y="${ly+(sm?16:19)}" text-anchor="middle" font-size="${sm?11:12.5}" fill="${c}">แต้ม ${t[0]}</text>`;
+  if(!sm)o+=`<text x="${x}" y="${ly+38}" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".7">${t[2]}</text>`});
+ s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.style.color="var(--ink)";s.innerHTML=o}
+const tro=new ResizeObserver(()=>drawTree());document.querySelectorAll(".tmap").forEach(el=>tro.observe(el));
 const V=[["home","ภาพรวม 14 บิลด์"],...B.map(b=>[b.id,b.icon+" "+b.name])];
 const pick=document.getElementById("pick"),prev=document.getElementById("prev"),next=document.getElementById("next");
 pick.innerHTML=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
@@ -480,7 +503,7 @@ let cur="";
 function show(id,scroll){const i=Math.max(0,V.findIndex(v=>v[0]===id));id=V[i][0];
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+id);
  pick.value=id;prev.disabled=i===0;next.disabled=i===V.length-1;
- if(id!==cur&&scroll)window.scrollTo(0,0);cur=id}
+ if(id!==cur&&scroll)window.scrollTo(0,0);cur=id;drawTree()}
 function route(){const h=location.hash.slice(1);const base=V.find(v=>h===v[0]||h.startsWith(v[0]+"-"));show(base?base[0]:"home",!h.includes("-"));
  if(h.includes("-")){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
 const go=id=>{location.hash=id==="home"?"":id;if(id==="home")show("home",true)};
