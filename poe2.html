@@ -1,0 +1,269 @@
+<!doctype html><html lang="th" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Path of Exile 2 · 3 บิลด์เล่นง่ายสายพิษและเลือดออก AOE กว้าง ตัวทน เก่งตั้งแต่ต้นเกมและต่อยอดถึง Endgame พร้อมสกิล สกิลทรี และของสวมใส่">
+<title>POE2 บิลด์ · PenguinzGear</title>
+<link rel="icon" href="img/penguin-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem('pz.theme')||sessionStorage.getItem('pz.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--ink:#16202c;--mut:#5d6b7c;--panel:rgba(255,255,255,.86);--line:#c9d6e2;--acc:#1a7f9a;--poison:#23883a;--bleed:#c2343f;--gold:#a66f00;--display:"Kanit",system-ui,sans-serif;--body:"Sarabun",system-ui,sans-serif}
+:root[data-theme="dark"]{--ink:#e8eef5;--mut:#9fb0c3;--panel:rgba(16,30,46,.88);--line:#2b4157;--acc:#7cc8e0;--poison:#7be07f;--bleed:#ff6b70;--gold:#ffc94d;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:12px 16px 40px;font:15px/1.6 var(--body);color:var(--ink);background:linear-gradient(#86d0ec,#eaf8fc 40%) fixed;overflow-x:clip}
+:root[data-theme="dark"] body{background:linear-gradient(#030a15,#0a1f38 45%,#143352) fixed}
+.wrap{max-width:1200px;margin:0 auto}
+.sitenav{max-width:1200px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
+.sitenav a{font:500 14px var(--display);color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:10px}
+.sitenav a[aria-current]{background:var(--acc);color:#fff}
+:root[data-theme="dark"] .sitenav a[aria-current]{color:#06111b}
+h1{font:600 30px var(--display);margin:8px 0}
+h1 small,h2 small{font:400 14px var(--body);color:var(--mut)}
+h2{font:600 22px var(--display);margin:0 0 6px}
+h3{font:600 17px var(--display);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 4px}
+.mut{color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+.pbar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;background:#0d1622;color:#e8eef5;border-radius:16px;padding:12px 16px;margin:4px 0 10px}
+.pbar small{display:block;font:500 12px var(--display);letter-spacing:.12em;color:#8fa3b8}
+.pbar select{font:600 22px var(--display);background:transparent;color:#fff;border:0;border-bottom:2px solid #7cc8e0;padding:2px 4px;cursor:pointer;max-width:100%}
+.pbar select option{color:#16202c}
+.pnav{display:flex;gap:6px}
+.pnav button{font:500 13px var(--display);color:#e8eef5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+.pnav button:disabled{opacity:.35;cursor:default}
+.view[hidden]{display:none}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.jump a{font:500 14px var(--display);padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.sec>h2{font:600 15px var(--display);letter-spacing:.06em;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.gl{margin:0;padding-left:20px}.gl li{margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.card{display:block;border:1px solid var(--line);border-left:4px solid var(--pc,var(--acc));border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.card b{font:600 18px var(--display);display:block;color:var(--pc)}
+.card small{color:var(--mut)}
+.card p{margin:4px 0 8px;font-size:13.5px}
+.card .ic{float:right;font-size:28px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.chip{font:500 12px var(--display);padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.chip.on{color:var(--pc);border-color:var(--pc)}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;font-size:12.5px;align-items:center}
+.bars span{color:var(--mut)}
+.bars i{display:block;height:7px;border-radius:4px;background:rgba(127,127,127,.18);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--pc);border-radius:4px}
+.bars em{font-style:normal;color:var(--mut)}
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.hero{border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:14px;overflow:hidden}
+.hh{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 28%,transparent),transparent 70%)}
+.hh b{font:600 16px var(--display);display:block;line-height:1.2}
+.hh small{color:var(--mut)}
+.ab{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.ab .noic{width:44px;height:44px;border-radius:8px;background:rgba(0,0,0,.2);display:grid;place-items:center;color:var(--pc);font:600 18px var(--display)}
+.ab b{font:600 15px var(--display)}
+.ab small{margin-left:6px;color:var(--mut);font-size:12.5px}
+.ab p{margin:2px 0 0;font-size:14px}
+.sup{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.sup span{font-size:12px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mut)}
+.tree .ab .noic{border:2px solid var(--nc);color:var(--nc);background:transparent}
+.dt{width:100%;border-collapse:collapse;font-size:14px}
+.dt th,.dt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.dt th{font:500 13px var(--display);color:var(--mut)}
+.dt td:first-child{font-family:var(--display);font-weight:500;white-space:nowrap}
+.dt .st{color:var(--gold);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.foot{font-size:13px;color:var(--mut);margin-top:18px}
+@media(max-width:560px){.dt{font-size:12.5px}.dt th,.dt td{padding:5px 4px}.pbar select{font-size:18px}.ab{grid-template-columns:36px 1fr}.ab .noic{width:36px;height:36px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0 2px 6.5em;white-space:normal!important}.stack td:empty{display:none}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mut);font:500 12.5px var(--display)}}
+</style>
+</head><body>
+<nav class="sitenav" aria-label="เมนู"><a class="brand" href="./" style="padding:0 10px 0 8px">PenguinzGear</a><a href="builds">บิลด์</a><a href="affix">ออฟชั่นอุปกรณ์</a><a href="skill-tree">Skill Tree</a><a href="class2">คลาส 2</a><a href="cards">การ์ด</a><a href="spirit">ระบบวิญญาณ</a><a href="farm">ฟาร์ม Nacreon</a><a href="westmobs">มอนตะวันตก</a><a href="tower">หอคอย</a><a href="gear">ข้อมูลอุปกรณ์</a><a href="guide">ไกด์</a><a href="patch">แพทช์</a><a href="boss">เวลาบอส</a><a href="miniboss">มินิบอส</a><a href="autoboss">ออโต้บอส</a><a href="poe2" aria-current="page">POE2</a></nav>
+
+<div class="wrap">
+<div class="pbar">
+  <div><small>PATH OF EXILE 2 · เลือกบิลด์</small><select id="pick" aria-label="เลือกบิลด์"></select></div>
+  <div class="pnav"><button type="button" id="prev">← ก่อนหน้า</button><button type="button" id="next">ถัดไป →</button></div>
+</div>
+
+<article class="view" id="v-home">
+  <header><h1>POE2 · 3 บิลด์ <small>พิษ ☠ &amp; เลือดออก 🩸</small></h1>
+  <p class="lead">บิลด์เล่นง่าย เคลียร์มอนเป็นวง ตัวทน เก่งตั้งแต่ Act 1 และมีเส้นทางเปลี่ยนสกิลหลักให้ไปต่อถึงแมพ Endgame ได้</p></header>
+  <section class="sec"><h2>เกณฑ์ที่ใช้เลือกบิลด์</h2><ul class="gl">
+    <li><b style="color:var(--poison)">สายพิษ</b> และ <b style="color:var(--bleed)">ลดเลือด</b> เป็นดาเมจหลัก ซ้อนสแตกได้ ไม่ต้องเล็งแม่น ตีโดนแล้วถอยได้เลย</li>
+    <li><b>สกิล AOE + ตัวรอด</b> ทุกบิลด์มีสกิลระเบิดเป็นวง และมีชั้นป้องกันอย่างน้อย 2 ชั้น</li>
+    <li><b>เก่งช่วงต้น → ต่อยอด Endgame</b> มีชุดสกิลช่วงเลเวลอัป และชุดที่เปลี่ยนไปเมื่อเข้าแมพ</li></ul></section>
+  <section class="sec"><h2>เลือกบิลด์</h2><div class="grid" id="cards"></div></section>
+  <section class="sec"><h2>เทียบ 3 บิลด์</h2><table class="dt stack" id="cmp"></table></section>
+  <section class="sec"><h2>หลักคิดของบิลด์ DoT</h2><div class="two">
+    <div><h3 style="color:var(--poison)">☠ พิษ (Poison)</h3><ul class="gl">
+      <li>ดาเมจ Chaos ต่อเนื่อง ซ้อนได้หลายสแตก ยิ่งตีเร็ว/ยิงหลายนัด ยิ่งแรง</li>
+      <li>สเตตหลัก: % โอกาสติดพิษ, ดาเมจพิษ/Chaos, Physical ฐานอาวุธ, สแตกพิษสูงสุด</li>
+      <li>ดันโอกาสติดพิษให้ถึง 100% ก่อน แล้วค่อยไล่ดาเมจ</li></ul></div>
+    <div><h3 style="color:var(--bleed)">🩸 ลดเลือด (Bleed)</h3><ul class="gl">
+      <li>คิดจาก Physical ของการโจมตีที่ติด และแรงขึ้นมากเมื่อศัตรูเคลื่อนที่</li>
+      <li>สเตตหลัก: % โอกาสเลือดออก, Physical ฐานอาวุธ, ดาเมจ DoT/Bleed, ระยะเวลา</li>
+      <li>อาวุธ Physical สูงสำคัญกว่าสเตตอื่นทั้งหมด</li></ul></div>
+  </div></section>
+</article>
+<div id="builds"></div>
+<p class="foot">ข้อมูลอิงระบบเกม Path of Exile 2 รุ่นล่าสุดเท่าที่ทราบ ชื่อสกิล ชื่อโหนด และตัวเลขอาจเปลี่ยนตามแพทช์ ให้ตรวจในเกมก่อนลงแต้ม · ลำดับสกิลทรีเป็นแนวทางคร่าวๆ</p>
+</div>
+
+<script>
+{
+const B=[
+{id:"pathfinder",name:"Plague Archer",cls:"Ranger → Pathfinder",type:"p",icon:"🏹",
+ short:"ยิงธนูพิษระเบิดเป็นวง ทิ้งตุ่มพิษไว้ให้ระเบิดต่อ ตัวเบา หลบไว เล่นแบบวิ่งยิงไม่ต้องหยุด",
+ tags:["พิษ","ธนู","Evasion / ES","วิ่งยิง"],
+ r:{ease:5,aoe:5,tank:3,early:5,late:4,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Poisonburst Arrow","ยิงแล้วระเบิดพิษเป็นวง ตัวเคลียร์หลักตั้งแต่เลเวลแรก",["Chance to Poison","Scattershot","Deadly Poison"]],
+  ["Toxic Growth","ปลูกตุ่มพิษให้ระเบิดซ้อน ใช้ตอนเจอฝูงหนาแน่น",["Comorbidity","Magnified Area"]],
+  ["Escape Shot","ยิงพร้อมกระโดดถอย ช่วยรอดตอนโดนรุม",[]],
+  ["Wind Dancer","บัฟติดตัวเพิ่ม Evasion ลดดาเมจเมื่อยังไม่โดนตี",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Toxic Growth","เปลี่ยนเป็นสกิลเคลียร์หลัก ยิงครั้งเดียวกวาดทั้งจอ",["Chance to Poison","Deadly Poison","Comorbidity","Magnified Area"]],
+  ["Plague Bearer","เก็บดาเมจพิษที่ทำได้ แล้วเปิดเป็นออร่าพิษรอบตัวตอนสู้บอส",["Magnified Area"]],
+  ["Vine Arrow","ปักเถาวัลย์ตรึงบอสให้อยู่กับที่ แล้วซ้อนพิษใส่",["Deadly Poison","Pin"]],
+  ["Herald of Plague","มอนที่ตายด้วยพิษจะระเบิดพิษต่อให้ตัวข้างๆ",[]],
+  ["Ghost Dance / Wind Dancer","ชั้นป้องกันจาก Evasion + Energy Shield",[]]]},
+ tree:[
+  ["1–20","Projectile & Bow","ดาเมจธนูและ Projectile ใกล้จุดเริ่ม Ranger","b"],
+  ["20–35","Poison Chance","โหนดโอกาสติดพิษ ให้ถึง 100% ไวที่สุด","p"],
+  ["35–55","Evasion + Life","คลัสเตอร์ Evasion และ Life ฝั่ง Ranger/Shadow","d"],
+  ["55–75","Poison Damage","ดาเมจพิษ เพิ่มสแตก และพิษอยู่นานขึ้น","p"],
+  ["75–95","Energy Shield Hybrid","ข้ามไปฝั่ง Shadow เก็บ ES เป็นเกราะชั้นที่ 2","d"],
+  ["95+","Area & Attack Speed","ขยายวงระเบิดและยิงเร็วขึ้น","b"]],
+ asc:[["Lab 1","Brew Concoction","ปาขวดยาให้ระเบิดเป็นวง ใช้ชาร์จขวด ไม่ต้องใช้มานา"],["Lab 2","Overwhelming Toxicity","เพิ่มพลังพิษให้แรงขึ้นอีกขั้น"],["Lab 3","Running Assault","วิ่งยิงได้เร็วขึ้นโดยไม่โดนลดความเร็ว"],["Lab 4","Enduring Elixirs","บัฟขวดยาอยู่นานขึ้น ฟื้นตัวดีขึ้น"]],
+ gear:[
+  ["อาวุธ","ธนู Physical ฐานสูง","+Phys %, +ระดับสกิล Projectile, Attack Speed","ใช้ธนูหายาก (rare) ที่ Phys สูงสุดตลอดทาง"],
+  ["Quiver","Quiver","+% โอกาสติดพิษ / Phys ต่อการโจมตี, Life","ช่วงต้นหาอันที่มี Poison Chance"],
+  ["หมวก","Evasion / ES","Life, Resist, +ES","Goldrim ช่วงเลเวลอัป (Resist ฟรี)"],
+  ["เกราะ","Evasion / ES","Life สูง, Evasion %, Resist","ใส่ Tabula Rasa ช่วงแรกถ้ามี"],
+  ["ถุงมือ","Evasion","Attack Speed, Phys ต่อการโจมตี, Life",""],
+  ["รองเท้า","Evasion","Movement Speed 25%+, Life, Resist","Wanderlust ช่วงต้นเกม"],
+  ["แหวน ×2","Ring","Chaos Resist, Life, Phys ต่อการโจมตี","อุดรู Chaos Resist ให้ได้ +"],
+  ["สร้อย","Amulet","+ระดับสกิล Projectile, Life","สเตตที่แพงที่สุดของบิลด์"],
+  ["เข็มขัด","Belt","Life, Resist, ชาร์จขวด","ขวดสำคัญมากเพราะ Brew Concoction ใช้ชาร์จขวด"]],
+ shift:"ช่วงเลเวลอัปใช้ Poisonburst Arrow เป็นหลัก พอได้ Ascendancy ครบ 2 ขั้นและเข้าแมพ ให้สลับ Toxic Growth เป็นตัวเคลียร์ และใช้ Plague Bearer + Vine Arrow สำหรับบอส",
+ pros:["เคลียร์ไวที่สุดใน 3 บิลด์","วิ่งยิงได้ ไม่ต้องยืนนิ่ง","ใช้ของถูก ไปได้ไกล"],
+ cons:["HP น้อยกว่าสายประชิด ต้องหลบให้เป็น","ต้องเก็บ Chaos Resist"]},
+
+{id:"ritualist",name:"Blood Hunter",cls:"Huntress → Ritualist",type:"b",icon:"🗡",
+ short:"หอกฟาดเป็นวงทำเลือดออกทั้งฝูง แล้วจุดระเบิดเลือดด้วย Blood Hunt ดูดเลือดกลับเยอะ ยืนสู้ได้ทน",
+ tags:["เลือดออก","หอก + โล่เล็ก","Armour / Evasion","ดูดเลือด"],
+ r:{ease:4,aoe:4,tank:4,early:5,late:5,boss:5},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Whirling Slash","หมุนหอกเป็นวงรอบตัว ยิ่งกดซ้ำยิ่งกว้าง ตัวเคลียร์ช่วงต้น",["Chance to Bleed","Brutality"]],
+  ["Rake","พุ่งเข้าฝูงพร้อมกรีด ทำเลือดออกและเคลื่อนที่ได้",["Chance to Bleed"]],
+  ["Parry","รับการโจมตีด้วยโล่เล็กแล้วตอบโต้ เปิดจังหวะให้ตีแรง",[]],
+  ["Herald of Blood","มอนที่เลือดออกแล้วตายจะระเบิดใส่ตัวข้างๆ",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Whirling Slash","ยังเป็นตัวเคลียร์ วางเลือดออกให้ทั้งฝูง",["Chance to Bleed","Bloodlust","Magnified Area"]],
+  ["Blood Hunt","กระแทกพื้นดูดเลือดที่ค้างบนศัตรูออกมาระเบิดเป็นวง ปุ่มฆ่าบอส",["Brutality","Heft","Bloodlust"]],
+  ["Bloodhound's Mark","ติดมาร์คบอส ให้เลือดออกระเบิดกระจายไปตัวรอบๆ",[]],
+  ["Herald of Blood","ระเบิดลูกโซ่ตอนเคลียร์แมพ",[]],
+  ["Parry + Defiance Banner","ชั้นป้องกันจาก Block + Armour",[]]]},
+ tree:[
+  ["1–20","Spear & Melee","ดาเมจหอกและ Melee ฝั่ง Huntress","b"],
+  ["20–35","Bleed Chance","โอกาสทำให้เลือดออกและดาเมจ Physical","x"],
+  ["35–55","Life + Leech","Life สูงและดูดเลือดจาก Physical","d"],
+  ["55–75","Bleed Damage","ดาเมจเลือดออก ระยะเวลา และ Bleed กับศัตรูที่เคลื่อนที่","x"],
+  ["75–95","Armour + Block","Armour และ Block กับโล่เล็ก ข้ามไปฝั่ง Warrior","d"],
+  ["95+","Area & Impale","ขยายวง Whirling Slash และ Physical แรงขึ้น","b"]],
+ asc:[["Lab 1","Unfurled Finger","ได้ช่องแหวนเพิ่ม 1 วง (สเตตเพิ่มฟรี)"],["Lab 2","Sanguine Rites","ฟื้นเลือดจากศัตรูที่เลือดออก"],["Lab 3","Blood Barbs","เพิ่มพลังเลือดออกให้แรงขึ้น"],["Lab 4","Ritual Cadence","บัฟสะสมจากการฆ่า"]],
+ gear:[
+  ["อาวุธ","หอก Physical ฐานสูง","+Phys %, Phys ต่อการโจมตี, +ระดับสกิล Melee","หอกคือดาเมจทั้งหมด อัปก่อนทุกช่อง"],
+  ["มือรอง","Buckler (โล่เล็ก)","Block, Life, Resist","จำเป็นสำหรับ Parry"],
+  ["หมวก","Armour / Evasion","Life, Resist, Accuracy","Goldrim ช่วงเลเวลอัป"],
+  ["เกราะ","Armour / Evasion","Life สูง, Armour %, Resist",""],
+  ["ถุงมือ","Armour / Evasion","Attack Speed, Phys ต่อการโจมตี, Life Leech",""],
+  ["รองเท้า","Armour / Evasion","Movement Speed 25%+, Life, Resist","Wanderlust ช่วงต้นเกม"],
+  ["แหวน ×3","Ring","Life, Resist, Phys ต่อการโจมตี","Ritualist ใส่แหวนได้ 3 วง"],
+  ["สร้อย","Amulet","+ระดับสกิล Melee, Life, Strength",""],
+  ["เข็มขัด","Belt","Life, Armour, Resist",""]],
+ shift:"เลเวลอัปด้วย Whirling Slash + Rake เป็นหลัก พอเจอบอสแข็งช่วง Act 3 ขึ้นไป ให้เริ่มใช้ Blood Hunt เป็นปุ่มปิดงาน ช่วง Endgame ใส่ Bloodhound's Mark ทำให้เลือดออกกระจายทั้งฝูง",
+ pros:["ทนที่สุดใน 3 บิลด์ ดูดเลือดกลับตลอด","ฆ่าบอสดีมาก","ได้แหวนวงที่ 3 จาก Ascendancy"],
+ cons:["ต้องเข้าไประยะประชิด","ต้องหาหอก Phys ดีๆ ถึงจะแรง"]},
+
+{id:"witchhunter",name:"Toxic Grenadier",cls:"Mercenary → Witchhunter",type:"p",icon:"💣",
+ short:"ปาระเบิดแก๊สพิษเป็นวงแล้วจุดระเบิดซ้ำ ใส่เกราะหนัก มีโล่กันดาเมจธาตุจาก Ascendancy ตายยากมาก",
+ tags:["พิษ","หน้าไม้ / ระเบิด","Armour / Evasion","ยิงจากระยะ"],
+ r:{ease:5,aoe:5,tank:5,early:4,late:4,boss:4},
+ early:{title:"Act 1 – Interlude",gems:[
+  ["Gas Grenade","ปาระเบิดแก๊ส ทิ้งเมฆพิษเป็นวง ศัตรูในเมฆติดพิษ",["Chance to Poison","Magnified Area"]],
+  ["Explosive Grenade","จุดระเบิดเมฆแก๊สให้ระเบิดซ้ำ ดาเมจวงกว้าง",["Comorbidity"]],
+  ["Permafrost / Armour Piercing Rounds","กระสุนหน้าไม้ใช้ยิงตัวเดี่ยวระหว่างรอคูลดาวน์",[]],
+  ["Herald of Plague","มอนตายด้วยพิษแล้วระเบิดพิษต่อ",[]]]},
+ late:{title:"Endgame / แมพ",gems:[
+  ["Gas Grenade","ตัวเคลียร์หลัก ปาซ้อนหลายลูกด้วยสเตตจำนวน Grenade",["Chance to Poison","Deadly Poison","Comorbidity","Magnified Area"]],
+  ["Explosive Grenade","จุดแก๊สให้ระเบิดใหญ่ใส่บอส",["Deadly Poison"]],
+  ["Herald of Plague","ระเบิดลูกโซ่ตอนเคลียร์แมพ",[]],
+  ["Defiance Banner","ธงเพิ่ม Armour/Evasion ให้ตัวเองตลอดการสู้",[]],
+  ["Sorcery Ward (Ascendancy)","โล่ดูดซับดาเมจธาตุ ตัวช่วยรอดอันดับหนึ่ง",[]]]},
+ tree:[
+  ["1–20","Grenade & Crossbow","ดาเมจ Grenade และคูลดาวน์ใกล้จุดเริ่ม Mercenary","b"],
+  ["20–35","Poison Chance","โอกาสติดพิษจาก Projectile","p"],
+  ["35–55","Armour + Evasion","เกราะผสม Armour/Evasion และ Life","d"],
+  ["55–75","Poison Damage","ดาเมจพิษและสแตกพิษ","p"],
+  ["75–95","Grenade Cooldown","ลดคูลดาวน์และเพิ่มจำนวน Grenade","b"],
+  ["95+","Life & Resist","ปิดรูป้องกัน Life + Chaos Resist","d"]],
+ asc:[["Lab 1","Sorcery Ward","โล่ดูดซับดาเมจธาตุตามค่า Armour/Evasion"],["Lab 2","Pitiless Killer","ฆ่าศัตรูที่เลือดเหลือน้อยทันที (Culling)"],["Lab 3","Zealous Inquisition","ศัตรูที่ตายมีโอกาสระเบิดใส่ตัวข้างๆ"],["Lab 4","Witchbane","ดาเมจแรงขึ้นกับศัตรูที่เลือดไม่เต็ม"]],
+ gear:[
+  ["อาวุธ","หน้าไม้ Physical ฐานสูง","+Phys %, +ระดับสกิล Projectile, Attack Speed","Grenade ใช้ดาเมจจากหน้าไม้"],
+  ["หมวก","Armour / Evasion","Life, Resist","Goldrim ช่วงเลเวลอัป"],
+  ["เกราะ","Armour / Evasion","Life สูง, Armour %, Evasion %","ค่าเกราะยิ่งสูง Sorcery Ward ยิ่งหนา"],
+  ["ถุงมือ","Armour / Evasion","Attack Speed, Life, Phys ต่อการโจมตี",""],
+  ["รองเท้า","Armour / Evasion","Movement Speed 25%+, Life, Resist","Wanderlust ช่วงต้นเกม"],
+  ["แหวน ×2","Ring","Chaos Resist, Life, Resist",""],
+  ["สร้อย","Amulet","+ระดับสกิล Projectile, Life",""],
+  ["เข็มขัด","Belt","Life, Armour, Resist",""]],
+ shift:"ช่วงต้นใช้ Gas Grenade + Explosive Grenade เป็นคู่หลัก ยิงกระสุนหน้าไม้ระหว่างรอคูลดาวน์ พอเข้าแมพเพิ่มจำนวน Grenade และลดคูลดาวน์จากสกิลทรี ให้ปาแก๊สได้รัวจนแทบไม่ต้องใช้กระสุน",
+ pros:["ตายยากที่สุดสำหรับมือใหม่","ยืนยิงจากระยะ ไม่ต้องเข้าใกล้","Culling ช่วยฆ่าบอสช่วงท้าย"],
+ cons:["Grenade มีคูลดาวน์ ต้องจับจังหวะ","เดินช้ากว่าสายธนู"]}
+];
+
+const L={ease:"ความง่าย",aoe:"AOE",tank:"ตัวรอด",early:"ต้นเกม",late:"Endgame",boss:"ตีบอส"};
+const NC={b:"var(--gold)",p:"var(--poison)",x:"var(--bleed)",d:"#5cb6e6"};
+const col=t=>t==="p"?"var(--poison)":"var(--bleed)";
+const bars=b=>`<div class="bars">${Object.keys(L).map(k=>`<span>${L[k]}</span><i style="--w:${b.r[k]*20}%"></i><em>${b.r[k]}/5</em>`).join("")}</div>`;
+const chips=b=>`<div class="chips">${b.tags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div>`;
+const abs=g=>g.map((x,i)=>`<div class="ab"><span class="noic">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p>${x[2].length?`<div class="sup">${x[2].map(s=>`<span>${s}</span>`).join("")}</div>`:""}</div></div>`).join("");
+
+document.getElementById("cards").innerHTML=B.map(b=>`<a class="card" href="#${b.id}" style="--pc:${col(b.type)}"><span class="ic" aria-hidden="true">${b.icon}</span><small>${b.cls}</small><b>${b.name}</b><p>${b.short}</p>${chips(b)}${bars(b)}</a>`).join("");
+const star=n=>`<span class="st">${"★".repeat(n)}<span style="opacity:.25">${"★".repeat(5-n)}</span></span>`;
+document.getElementById("cmp").innerHTML=`<thead><tr><th>หัวข้อ</th>${B.map(b=>`<th>${b.icon} ${b.name}</th>`).join("")}</tr></thead><tbody>${Object.keys(L).map(k=>`<tr><td>${L[k]}</td>${B.map(b=>`<td data-l="${b.name}">${star(b.r[k])}</td>`).join("")}</tr>`).join("")}<tr><td>เหมาะกับ</td><td data-l="${B[0].name}">ชอบวิ่งเร็ว เคลียร์ไว</td><td data-l="${B[1].name}">ชอบบวกประชิด ตีบอส</td><td data-l="${B[2].name}">มือใหม่ อยากตายยาก</td></tr></tbody>`;
+
+document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="v-${b.id}" hidden style="--pc:${col(b.type)}">
+ <header><h1>${b.icon} ${b.name} <small>${b.cls}</small></h1><p class="lead">${b.short}</p>${chips(b)}
+ <nav class="jump"><a href="#${b.id}-sk">สกิล</a><a href="#${b.id}-tr">สกิลทรี</a><a href="#${b.id}-as">Ascendancy</a><a href="#${b.id}-gr">ของสวมใส่</a><a href="#${b.id}-pc">ข้อดี/ข้อเสีย</a></nav></header>
+ <section class="sec"><h2>คะแนนบิลด์</h2>${bars(b)}</section>
+ <section class="sec" id="${b.id}-sk"><h2>สกิลและ Support Gem</h2><div class="heroes">
+  <div class="hero"><div class="hh"><span style="font-size:22px">🌱</span><div><b>${b.early.title}</b><small>ชุดเลเวลอัป</small></div></div>${abs(b.early.gems)}</div>
+  <div class="hero"><div class="hh"><span style="font-size:22px">🔥</span><div><b>${b.late.title}</b><small>ชุดหลังเปลี่ยนบิลด์</small></div></div>${abs(b.late.gems)}</div>
+ </div><p style="margin:12px 0 0"><b>🔄 จังหวะเปลี่ยนบิลด์:</b> ${b.shift}</p></section>
+ <section class="sec tree" id="${b.id}-tr"><h2>สกิลทรี · ลำดับลงแต้ม</h2><p class="mut" style="margin:0 0 6px"><span style="color:var(--gold)">●</span> ดาเมจ &nbsp;<span style="color:${col(b.type)}">●</span> ${b.type=="p"?"พิษ":"เลือดออก"} &nbsp;<span style="color:#5cb6e6">●</span> ป้องกัน</p>
+  ${b.tree.map((t,i)=>`<div class="ab" style="--nc:${NC[t[3]]}"><span class="noic">${i+1}</span><div><b>${t[1]}</b><small>แต้ม ${t[0]}</small><p>${t[2]}</p></div></div>`).join("")}</section>
+ <section class="sec" id="${b.id}-as"><h2>Ascendancy</h2><table class="dt"><thead><tr><th>ลำดับ</th><th>โหนด</th><th>ผล</th></tr></thead><tbody>${b.asc.map(a=>`<tr><td>${a[0]}</td><td><b>${a[1]}</b></td><td>${a[2]}</td></tr>`).join("")}</tbody></table></section>
+ <section class="sec" id="${b.id}-gr"><h2>ของสวมใส่</h2><p class="mut" style="margin:0 0 6px">เรียงสเตตจากสำคัญมากไปน้อย · Resist ธาตุทั้ง 3 ให้ถึง 75% ก่อนเข้าแมพ</p>
+  <table class="dt stack"><thead><tr><th>ช่อง</th><th>ฐานของ</th><th>สเตตที่ต้องหา</th><th>หมายเหตุ</th></tr></thead><tbody>${b.gear.map(g=>`<tr><td data-l="ช่อง">${g[0]}</td><td data-l="ฐานของ">${g[1]}</td><td data-l="สเตต">${g[2]}</td><td data-l="หมายเหตุ">${g[3]}</td></tr>`).join("")}</tbody></table></section>
+ <section class="sec" id="${b.id}-pc"><h2>ข้อดี / ข้อเสีย</h2><div class="two"><div><h3 style="color:var(--poison)">ข้อดี</h3><ul class="gl">${b.pros.map(p=>`<li>${p}</li>`).join("")}</ul></div><div><h3 style="color:var(--bleed)">ข้อเสีย</h3><ul class="gl">${b.cons.map(p=>`<li>${p}</li>`).join("")}</ul></div></div></section>
+</article>`).join("");
+
+const V=[["home","ภาพรวม 3 บิลด์"],...B.map(b=>[b.id,b.icon+" "+b.name])];
+const pick=document.getElementById("pick"),prev=document.getElementById("prev"),next=document.getElementById("next");
+pick.innerHTML=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
+let cur="";
+function show(id,scroll){const i=Math.max(0,V.findIndex(v=>v[0]===id));id=V[i][0];
+ document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+id);
+ pick.value=id;prev.disabled=i===0;next.disabled=i===V.length-1;
+ if(id!==cur&&scroll)window.scrollTo(0,0);cur=id}
+function route(){const h=location.hash.slice(1);const base=V.find(v=>h===v[0]||h.startsWith(v[0]+"-"));show(base?base[0]:"home",!h.includes("-"));
+ if(h.includes("-")){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
+const go=id=>{location.hash=id==="home"?"":id;if(id==="home")show("home",true)};
+pick.onchange=()=>go(pick.value);
+prev.onclick=()=>go(V[V.findIndex(v=>v[0]===cur)-1][0]);
+next.onclick=()=>go(V[V.findIndex(v=>v[0]===cur)+1][0]);
+addEventListener("hashchange",route);route();
+}
+</script>
+<script src="nav.js?v=sunmoon1"></script>
+</body></html>
