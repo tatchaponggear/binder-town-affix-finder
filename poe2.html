@@ -76,6 +76,7 @@ a{color:var(--acc)}
 .sitenav a.pz-gang{display:none!important}.pbar[hidden]{display:none}.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}.tbar label{font:500 14px var(--display);display:flex;gap:8px;align-items:center}.tbar select,.tbar input{font:16px var(--body);min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.tbar input{flex:1 1 220px}.tmap.big{height:clamp(440px,75vh,860px)}
 .nwb{font:600 11px var(--display);padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#ff8a3a,#5fd0ff);color:#0f1020;margin-left:4px}
 .ccls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ccls button{font:500 14px var(--display);min-height:38px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.ccls button small{opacity:.7;font-weight:400;margin-left:4px}.ccls button[aria-pressed=true]{background:#5fd0ff;color:#0f1020;border-color:#5fd0ff}.ascg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:6px 0 18px}.asn{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.asn canvas{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #c9a24a}.asn b{display:block;font-family:var(--display)}.asn p{margin:2px 0 0;font-size:14px;white-space:pre-line;opacity:.9}#tasc h3{margin:14px 0 4px;font-family:var(--display)}
+.suh{margin:14px 0 6px;font-family:var(--display)}.dt.sup td{vertical-align:top}.spt{display:inline-block;font:600 12px var(--display);padding:2px 8px;border-radius:999px;white-space:nowrap}.spt.e{background:#2e7d4f;color:#fff}.spt.l{background:#c9a24a;color:#1a1300}.spt.b{background:#b8434a;color:#fff}.spt.o{background:#4d6178;color:#fff}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .foot{font-size:13px;color:var(--mut);margin-top:18px}
 @media(max-width:560px){.dt{font-size:12.5px}.dt th,.dt td{padding:5px 4px}.pbar select{font-size:18px}.ab{grid-template-columns:36px 1fr}.ab .noic{width:36px;height:36px}
@@ -207,13 +208,13 @@ const B=[
  fit:"มือใหม่ อยากตายยาก",
  r:{diff:1,aoe:5,tank:5,early:4,late:4,boss:4},
  early:{title:"Act 1 – Interlude",gems:[
-  ["Gas Grenade","ปาระเบิดแก๊ส ทิ้งเมฆพิษเป็นวง ศัตรูในเมฆติดพิษ",["Poison I","Magnified Area I"]],
+  ["Gas Grenade","ปาระเบิดแก๊ส ทิ้งเมฆพิษเป็นวง ศัตรูในเมฆติด Necrotic Poison",["Short Fuse I","Poison I","Magnified Area I"]],
   ["Explosive Grenade","จุดระเบิดเมฆแก๊สให้ระเบิดซ้ำ ดาเมจวงกว้าง",["Escalating Poison"]],
   ["Permafrost / Armour Piercing Rounds","กระสุนหน้าไม้ใช้ยิงตัวเดี่ยวระหว่างรอคูลดาวน์",[]],
   ["Herald of Plague","มอนตายด้วยพิษแล้วระเบิดพิษต่อ",[]]]},
  late:{title:"Endgame / แมพ",gems:[
-  ["Gas Grenade","ตัวเคลียร์หลัก ปาซ้อนหลายลูกด้วยสเตตจำนวน Grenade",["Poison II","Deadly Poison II","Escalating Poison","Magnified Area II"]],
-  ["Explosive Grenade","จุดแก๊สให้ระเบิดใหญ่ใส่บอส",["Deadly Poison II"]],
+  ["Gas Grenade","ตัวเคลียร์หลัก ปาซ้อนหลายลูกด้วยสเตตจำนวน Grenade",["Deadly Poison II","Escalating Poison","Cloud Of Vipers","Magnified Area II","Adhesive Grenades I"]],
+  ["Explosive Grenade","ระเบิดใหญ่ใส่บอส",["Adhesive Grenades II","Cooldown Recovery II","Concentrated Area"]],
   ["Herald of Plague","ระเบิดลูกโซ่ตอนเคลียร์แมพ",[]],
   ["Defiance Banner","ธงเพิ่ม Armour/Evasion ให้ตัวเองตลอดการสู้",[]],
   ["Sorcery Ward (Ascendancy)","โล่ดูดซับดาเมจธาตุ ตัวช่วยรอดอันดับหนึ่ง",[]]]},
@@ -234,6 +235,24 @@ const B=[
   ["แหวน ×2","Ring","Chaos Resist, Life, Resist",""],
   ["สร้อย","Amulet","+ระดับสกิล Projectile, Life",""],
   ["เข็มขัด","Belt","Life, Armour, Resist",""]],
+ sup:[
+  ["Gas Grenade","สกิลหลัก · ใส่ได้ 5 ช่อง",[
+   ["Short Fuse I","ระเบิดเร็วขึ้น (Detonation Time ลด 40%)","ช่วงเลเวลอัปมอนตายก่อนแก๊สระเบิด ใส่ตัวนี้ให้ระเบิดทันใจ","e"],
+   ["Poison I","40% โอกาสติดพิษเมื่อโดน","ช่วงต้นยังไม่มีพิษจาก Passive Tree ช่วยให้ติดพิษได้แน่นอนขึ้น","e"],
+   ["Magnified Area I → II","พื้นที่เพิ่ม 35% (II: 45%)","เมฆแก๊สใหญ่ขึ้น คลุมฝูงได้ทั้งกลุ่ม","e"],
+   ["Deadly Poison II","ดาเมจ Hit ลด 30% แต่พิษแรงขึ้น 100%","ดาเมจหลักของบิลด์มาจากพิษ ไม่ใช่ Hit จึงคุ้มมาก","l"],
+   ["Escalating Poison","ติดพิษซ้อนได้ +1 สแตก (ระยะพิษลด 20%)","เพิ่มสแตกพิษตรงๆ = ดาเมจต่อวินาทีเพิ่ม","l"],
+   ["Cloud Of Vipers","เมฆแก๊สมีงูโผล่กัด ศัตรูช้าลง 15% ต่องู","ได้ดาเมจเพิ่มและสโลว์มอน ช่วยให้รอดขึ้น","l"],
+   ["Adhesive Grenades I","ระเบิดไม่เด้ง หยุดตรงจุดที่ตก","เล็งง่ายขึ้นมาก แก๊สลงตรงกลางฝูงทุกครั้ง","l"],
+   ["Corrosion","พิษทำลายเกราะ (Break Armour) 30% ของดาเมจพิษ","ใช้แทน Adhesive ตอนตีบอสเกราะหนา","b"]]],
+  ["Explosive Grenade","ตัวระเบิดซ้ำ / ตีบอส",[
+   ["Adhesive Grenades II","หยุดตรงจุด ยิ่งอยู่นานยิ่งแรง สูงสุด 40%","ระเบิดใช้เวลา 3 วินาทีอยู่แล้ว ได้โบนัสดาเมจเกือบเต็ม","l"],
+   ["Concentrated Area","ดาเมจพื้นที่แรงขึ้น 30% แต่วงเล็กลง 50%","ใช้ตีบอสตัวเดียวให้แรงที่สุด","b"],
+   ["Cooldown Recovery II","คูลดาวน์ฟื้นเร็วขึ้น 40%","ปาได้บ่อยขึ้น ยิ่งปาบ่อยยิ่งแรง","l"],
+   ["Payload","50% โอกาสระเบิดซ้ำอีกรอบ แต่คูลดาวน์ช้าลง 70%","ตีบอสหนักเป็นจังหวะ ไม่เหมาะกับเคลียร์แมพ","o"]]],
+  ["ทางเลือกสายควบคุม","สำหรับคนเล่นคล่องแล้ว",[
+   ["Planned Fuse","Grenade ไม่ระเบิดเอง ต้องสั่งจุดระเบิด แรงขึ้น 40% (วางได้สูงสุด 4 ลูก)","วางหลายลูกแล้วจุดพร้อมกัน ระเบิดแรงมากแต่เล่นยากขึ้น","o"],
+   ["Chaos Attunement","ได้ดาเมจ Chaos เพิ่ม 20% ของดาเมจ (เปลือง Mana ขึ้น)","ใส่ Explosive Grenade ถ้ายังมีช่องว่าง","o"]]]],
  shift:"ช่วงต้นใช้ Gas Grenade + Explosive Grenade เป็นคู่หลัก ยิงกระสุนหน้าไม้ระหว่างรอคูลดาวน์ พอเข้าแมพเพิ่มจำนวน Grenade และลดคูลดาวน์จาก Passive Tree ให้ปาแก๊สได้รัวจนแทบไม่ต้องใช้กระสุน",
  pros:["ตายยากที่สุดสำหรับมือใหม่","ยืนยิงจากระยะ ไม่ต้องเข้าใกล้","Culling ช่วยฆ่าบอสช่วงท้าย"],
  cons:["Grenade มีคูลดาวน์ ต้องจับจังหวะ","เดินช้ากว่าสายธนู"]},
@@ -532,12 +551,13 @@ document.getElementById("cmp").innerHTML=`<thead><tr><th>บิลด์</th><th
 
 document.getElementById("builds").innerHTML=B.map(b=>`<article class="view" id="v-${b.id}" hidden style="--pc:${col(b.type)}">
  <header><h1>${b.icon} ${b.name} <small>${b.cls}</small></h1><p class="lead">${b.short}</p>${chips(b)}
- <nav class="jump"><a href="#${b.id}-sk">สกิล</a><a href="#${b.id}-tr">Passive Tree</a><a href="#${b.id}-as">Ascendancy</a><a href="#${b.id}-gr">ของสวมใส่</a><a href="#${b.id}-pc">ข้อดี/ข้อเสีย</a></nav></header>
+ <nav class="jump"><a href="#${b.id}-sk">สกิล</a>${b.sup?`<a href="#${b.id}-su">Support Gem</a>`:""}<a href="#${b.id}-tr">Passive Tree</a><a href="#${b.id}-as">Ascendancy</a><a href="#${b.id}-gr">ของสวมใส่</a><a href="#${b.id}-pc">ข้อดี/ข้อเสีย</a></nav></header>
  <section class="sec"><h2>คะแนนบิลด์</h2>${bars(b)}</section>
  <section class="sec" id="${b.id}-sk"><h2>สกิลและ Support Gem</h2><div class="heroes">
   <div class="hero"><div class="hh"><span style="font-size:22px">🌱</span><div><b>${b.early.title}</b><small>ชุดเลเวลอัป</small></div></div>${abs(b.early.gems)}</div>
   <div class="hero"><div class="hh"><span style="font-size:22px">🔥</span><div><b>${b.late.title}</b><small>ชุดหลังเปลี่ยนบิลด์</small></div></div>${abs(b.late.gems)}</div>
  </div><p style="margin:12px 0 0"><b>🔄 จังหวะเปลี่ยนบิลด์:</b> ${b.shift}</p></section>
+ ${b.sup?`<section class="sec" id="${b.id}-su"><h2>แนะนำ Support Gem</h2><p class="mut" style="margin:0 0 8px">ผลของเจมจาก poe2db (เวอร์ชัน 1.0) · หนึ่งสกิลใส่เจมหมวดเดียวกันซ้ำไม่ได้ เช่น Deadly Poison I กับ II</p>${b.sup.map(g=>`<h3 class="suh">${g[0]} <small class="mut">${g[1]}</small></h3><div class="dt-wrap"><table class="dt sup stack"><thead><tr><th>Support Gem</th><th>ผลในเกม</th><th>ทำไมถึงใส่</th><th>ช่วง</th></tr></thead><tbody>${g[2].map(r=>`<tr><td data-l="Support Gem"><b>${r[0]}</b></td><td data-l="ผลในเกม">${r[1]}</td><td data-l="ทำไมถึงใส่">${r[2]}</td><td data-l="ช่วง"><span class="spt ${r[3]}">${({e:"ช่วงต้น",l:"Endgame",b:"ตีบอส",o:"ทางเลือก"})[r[3]]}</span></td></tr>`).join("")}</tbody></table></div>`).join("")}</section>`:""}
  <section class="sec tree" id="${b.id}-tr"><h2>Passive Tree · ลำดับลงแต้ม</h2><p class="mut" style="margin:0 0 6px"><span style="color:var(--gold)">●</span> ดาเมจ &nbsp;<span style="color:${col(b.type)}">●</span> ${b.type=="p"?"พิษ":"เลือดออก"} &nbsp;<span style="color:#5cb6e6">●</span> ป้องกัน</p>
   <div class="tmap" id="tm-${b.id}"><canvas aria-label="Passive Tree ของ ${b.name}"></canvas><div class="tctl"><button type="button" data-z="fit">โฟกัสบิลด์</button><button type="button" data-z="all">ทั้งทรี</button><button type="button" data-z="in" aria-label="ซูมเข้า">+</button><button type="button" data-z="out" aria-label="ซูมออก">−</button></div><div class="ttip" hidden></div><div class="tload">กำลังโหลด Passive Tree…</div></div><p class="mut" style="margin:0 0 8px">Passive Tree จริงจากข้อมูลทางการของ GGG (v1.0.0) · เส้นทางที่ไฮไลต์เป็นตัวอย่างที่คำนวณให้ ประมาณ ${TA[b.id].a.length} แต้ม แต้มที่เหลือลง Life/Resist ตามสะดวก · ลากเพื่อเลื่อน ซูมด้วยล้อเมาส์หรือสองนิ้ว แตะโหนดเพื่อดูรายละเอียด</p>
   ${b.tree.map((t,i)=>`<div class="ab" style="--nc:${NC[t[3]]}"><span class="noic">${i+1}</span><div><b>${t[1]}</b><small>แต้ม ${t[0]}</small><p>${t[2]}</p>${TA[b.id].p[i].length?`<p class="mut" style="margin:2px 0 0">โหนดเด่น: ${TA[b.id].p[i].map(x=>x[1]).join(" · ")}</p>`:""}</div></div>`).join("")}</section>
